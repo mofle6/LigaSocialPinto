@@ -11,3 +11,14 @@ const old=e.winner(e.get('P1'));e.setScore('P1',0,2);assert.notEqual(e.winner(e.
 assert.equal(JSON.stringify(data),snapshot,'No se deben alterar Liga o datos oficiales');e.clear();assert.equal(e.matches.filter(m=>m.score).length,0);assert.equal(JSON.stringify(data),snapshot);
 for(let seed=1;seed<=30;seed++){const x=new CupEngine(data,seed);x.simulate();assert.equal(x.matches.filter(m=>m.score).length,50);assert.equal(x.teams.filter(t=>x.stats(t.id).champion).length,1);assert.equal(x.teams.reduce((n,t)=>n+x.stats(t.id).played,0),100);}
 console.log('Pruebas correctas: cuadro de 51 equipos, 50 partidos, penaltis, correcciones en cascada, persistencia y aislamiento; 30 simulaciones completas.');
+const {OfficialCup}=require('../assets/copa-f7/motor.js');
+const official=OfficialCup.matches(data),officialDone=official.filter(m=>m.score);
+assert.equal(officialDone.length,19);
+assert.ok(official.filter(m=>m.stage>0).every(m=>!m.homeId&&!m.awayId&&!m.score),'No asignar equipos a rondas futuras');
+const cc=data.equipos.find(t=>t.nombre==='CC JUNIORS'),ady=data.equipos.find(t=>t.nombre==='ADYCTOS FC');
+const cs=OfficialCup.stats(data,cc.id),as=OfficialCup.stats(data,ady.id);
+assert.equal(cs.played,1);assert.equal(cs.draws,1);assert.equal(cs.gf,2);assert.equal(cs.ga,2);assert.equal(cs.history[0].advanced,true);assert.equal(cs.stageReached,0);
+assert.equal(as.eliminated,true);assert.equal(as.history[0].ph,1);assert.equal(as.history[0].pa,3);
+assert.equal(officialDone.filter(m=>m.winnerId).length,19);
+assert.equal(JSON.stringify(data),snapshot,'Resultados oficiales no alteran Liga ni asignan rondas');
+console.log('Resultados oficiales: 19 partidos, tanda 3–1, clasificados y rondas futuras intactas.');
