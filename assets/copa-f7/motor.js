@@ -34,5 +34,12 @@ class CupEngine {
  export(){return {version:1,seed:this.seed,randomState:this.randomState,scores:this.matches.filter(m=>m.score).map(m=>({id:m.id,...m.score}))};}
  static restore(data,state){if(state?.version!==1||!Number.isInteger(state.seed)||!Array.isArray(state.scores))throw Error('Simulación guardada no válida');const e=new CupEngine(data,state.seed);for(const m of e.matches){const s=state.scores.find(x=>x.id===m.id);if(s)e.setScore(m.id,s.h,s.a,s.ph,s.pa);}if(Number.isInteger(state.randomState))e.randomState=state.randomState>>>0;return e;}
 }
-root.CupEngine=CupEngine;if(typeof module!=='undefined')module.exports={CupEngine};
+const OfficialCup={
+ matches(data){const byName=new Map(data.equipos.map(t=>[t.nombre,t.id]));return data.rondas.flatMap((r,stage)=>r.partidos?.length?r.partidos.map((m,i)=>({id:stage===0?'O'+(i+1):'O'+stage+'-'+(i+1),stage,stageName:r.nombre,homeId:byName.get(m.local)||null,awayId:byName.get(m.visitante)||null,home:m.local,away:m.visitante,date:m.fecha||r.fecha,time:m.hora,field:m.campo,winnerId:byName.get(m.clasificado)||null,score:m.estado==='jugado'?{h:m.goles_local,a:m.goles_visitante,ph:m.penaltis_local,pa:m.penaltis_visitante}:null})):Array.from({length:r.numero_partidos},(_,i)=>({id:'O'+stage+'-'+(i+1),stage,homeId:null,awayId:null,score:null})));},
+ stats(data,id){const history=[];let wins=0,draws=0,losses=0,gf=0,ga=0,eliminated=false,stageReached=0;
+  for(const m of this.matches(data)){if(![m.homeId,m.awayId].includes(id))continue;stageReached=Math.max(stageReached,m.stage);if(!m.score)continue;const isHome=m.homeId===id,g=isHome?m.score.h:m.score.a,c=isHome?m.score.a:m.score.h,advanced=m.winnerId===id;gf+=g;ga+=c;if(g>c)wins++;else if(g<c)losses++;else draws++;eliminated=!advanced;history.push({...m,match:m.id,isHome,rival:isHome?m.away:m.home,opponent:isHome?m.awayId:m.homeId,gf:g,ga:c,h:m.score.h,a:m.score.a,ph:isHome?m.score.ph:m.score.pa,pa:isHome?m.score.pa:m.score.ph,fixturePh:m.score.ph,fixturePa:m.score.pa,penalties:g===c,advanced});}
+  return {played:history.length,wins,draws,losses,gf,ga,history,stageReached,eliminated,champion:false};
+ }
+};
+root.CupEngine=CupEngine;root.OfficialCup=OfficialCup;if(typeof module!=='undefined')module.exports={CupEngine,OfficialCup};
 })(typeof window!=='undefined'?window:globalThis);

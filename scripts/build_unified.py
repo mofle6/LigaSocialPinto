@@ -53,3 +53,12 @@ def integrate(root,out,seasons,index,history_for,upcoming_for,prepare,aliases,di
     env.globals['identity_version']=hashlib.sha256((root/'assets/identidad.css').read_bytes()).hexdigest()[:12]
     env.filters['fecha']=lambda iso:'/'.join(reversed(iso.split('-'))) if iso else ''
     (out/'index.html').write_text(env.get_template('index.html').render(items=index,cup_seasons={k[0] for k in cup_ids},root='./',avisos=active_notices(load_notices(root))),encoding='utf-8')
+    # Keep official data and its readers in sync for returning visitors.
+    for page in out.rglob('*.html'):
+        text=page.read_text(encoding='utf-8')
+        def version_cup_script(match):
+            path=match[1]
+            version=hashlib.sha256((page.parent/path).read_bytes()).hexdigest()[:12]
+            return f'src="{path}?v={version}"'
+        text=re.sub(r'src="([^"]*(?:datos|motor|app)\.js)"',version_cup_script,text)
+        page.write_text(text,encoding='utf-8')
