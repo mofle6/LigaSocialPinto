@@ -34,7 +34,9 @@ class TemporaryFieldsTests(unittest.TestCase):
             with self.assertRaises(ValueError):parse_f7_field(text)
 
     def test_notices_limited_to_affected_leagues(self):
-        config=load_notices(ROOT)
+        # Exercise visibility independently of whether the real notice is enabled.
+        config=copy.deepcopy(load_notices(ROOT))
+        config['avisos'][0]['activo']=True
         self.assertEqual(len(active_notices(config)),1)
         for division in ('1dvf7','2dvf7','f11'):self.assertEqual(len(active_notices(config,'2026-2027',division)),1)
         for division in ('3dvf7','4dvf7','fs','copa-f7'):self.assertFalse(active_notices(config,'2026-2027',division))
