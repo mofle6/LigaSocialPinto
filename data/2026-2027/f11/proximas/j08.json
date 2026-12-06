@@ -1,0 +1,68 @@
+{
+  "temporada": "2026-2027",
+  "division": "f11",
+  "jornada": 8,
+  "fecha": "2026-12-12",
+  "descansa": null,
+  "descansa_id": null,
+  "partidos": [
+    {
+      "local": "LOS CONRIX",
+      "local_id": "los-conrix",
+      "visitante": "AGUA MARINA",
+      "visitante_id": "agua-marina",
+      "fecha": "2026-12-12",
+      "hora": "16:00",
+      "campo": "Estadio Rafael Mendoza",
+      "pista": ""
+    },
+    {
+      "local": "CROKETONES CITY",
+      "local_id": "croketones-city",
+      "visitante": "EL SALVADOR TATTOO C.F.",
+      "visitante_id": "el-salvador-tattoo-c-f",
+      "fecha": "2026-12-12",
+      "hora": "18:00",
+      "campo": "Estadio Rafael Mendoza",
+      "pista": ""
+    },
+    {
+      "local": "FERRETERIA IDF-BAR KATY",
+      "local_id": "ferreteria-idf-bar-katy",
+      "visitante": "BURGUER ANTEUX",
+      "visitante_id": "burguer-anteux",
+      "fecha": "2026-12-13",
+      "hora": "09:00",
+      "campo": "Campo Príncipes de Asturias F11",
+      "pista": ""
+    },
+    {
+      "local": "BORDALISMO FC",
+      "local_id": "bordalismo-fc",
+      "visitante": "LA COMPAÑIA DEL BALON",
+      "visitante_id": "la-compania-del-balon",
+      "fecha": "2026-12-13",
+      "hora": "11:00",
+      "campo": "Campo Príncipes de Asturias F11",
+      "pista": ""
+    },
+    {
+      "local": "TESEPE C.F.",
+      "local_id": "tesepe-c-f",
+      "visitante": "RAZZBAR F.C.",
+      "visitante_id": "razzbar-f-c",
+      "fecha": "2026-12-13",
+      "hora": "13:00",
+      "campo": "Campo Príncipes de Asturias F11",
+      "pista": ""
+    }
+  ],
+  "origen": "pdfs/2026-2027/HORARIOS_F11_J08_20261206.pdf",
+  "pdf_import": {
+    "version": [
+      "20261206",
+      1
+    ],
+    "sha256": "32d99af400073169f29abf8def05673324a8ab9c02337c3543da43b34203669c"
+  }
+}

@@ -1,6 +1,7 @@
 """Apply the shared identity to freshly generated data; no preview snapshots."""
 import copy, hashlib, html, json, os, re, shutil
 from notices import load_notices, active_notices
+from calendar_order import load_calendar, select_upcoming
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 LABELS={'1dvf7':'Primera F7 · Oro','2dvf7':'Segunda F7 · Plata','3dvf7':'Tercera F7 · Bronce','4dvf7':'Cuarta F7 · Zinc','f11':'Primera F11','fs':'Fútbol Sala'}
@@ -25,8 +26,7 @@ def integrate(root,out,seasons,index,history_for,upcoming_for,prepare,aliases,di
                 row=next((r for r in last['clasificacion'] if r['equipo']==team['nombre']),None)
                 if row:
                     schedules=[prepare(json.loads(p.read_text(encoding='utf-8')),aliases,display_names) for p in (root/'data'/season/code/'proximas').glob('j*.json')]
-                    future=[s for s in schedules if s['jornada']>last['jornada']]
-                    upcoming=min(future,key=lambda s:s['jornada']) if future else None
+                    upcoming=select_upcoming(schedules,rounds,load_calendar(root),row['equipo_id'])
                     team['league']={'division':code,'round':last['jornada'],'row':copy.deepcopy(row),'history':history_for(rounds,row['equipo_id']),'next':upcoming_for(upcoming,row['equipo_id'])}
                     cup_ids[(season,code,row['equipo_id'])]=team['id'];found.append(code)
             if len(found)!=1:raise ValueError(f'Equipo de Copa sin vínculo único a Liga: {team["nombre"]}')
