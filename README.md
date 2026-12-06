@@ -109,3 +109,13 @@ El archivo de Sala erróneamente nombrado J6 contenía J5. Se ha conservado, con
 ## Copa F7
 
 La Copa está integrada en Fútbol 7 y en las fichas de equipo, con estadísticas separadas de Liga. Para subir horarios y sus correcciones consulta [la guía de PDFs de Copa](docs/PDFS_COPA.md). Los documentos de Copa van en `pdfs-copa/`, separados de `pdfs/` de Liga.
+
+## Jornadas fuera de orden: J8 de F11 antes de J7
+
+La próxima jornada se elige por la fecha y hora de los partidos pendientes, tanto en la home de cada liga como en las fichas. El número de jornada no determina el orden. Un horario antiguo no vuelve a mostrarse por debajo de la última jornada publicada: necesita una nueva fecha posterior. Los partidos con resultado confirmado dejan de aparecer como próximos.
+
+La versión `HORARIOS_F11_J07_20261129.pdf` está retirada de la selección porque J7 se ha aplazado a febrero. El archivo se conserva. No se inventa una fecha para febrero ni se asignan resultados a J7. Los horarios vigentes de J8 corresponden al 12 y 13 de diciembre.
+
+Cuando se publique el horario definitivo de J7, sube a `pdfs/2026-2027/` el documento `HORARIOS_F11_J07_AAAAMMDD.pdf`, con la fecha real de publicación o revisión. Una versión nueva sustituye al horario retirado sin editar la configuración; aparecerá cuando sea el siguiente encuentro por fecha, aunque existan resultados de J8 o jornadas superiores.
+
+Después sube `CLASIFICACION_F11_J07_AAAAMMDD.pdf`. La clasificación vigente continúa siendo la de la jornada numéricamente más avanzada: no se reemplaza por J7. Las protecciones existentes exigen las clasificaciones oficiales posteriores actualizadas que indique la validación y contrastan sus cifras con los resultados conocidos. Si el lote no es coherente, no se publica nada y la web anterior se conserva. No se recalculan ni se inventan tablas oficiales. Conviene aportar los PDFs de resultados para revisión antes de subir el lote de recuperación.

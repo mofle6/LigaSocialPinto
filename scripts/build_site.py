@@ -3,6 +3,7 @@
 import json, shutil, hashlib
 from pathlib import Path
 from notices import load_notices, active_notices, apply_schedule_hold
+from calendar_order import load_calendar, select_upcoming
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -109,6 +110,7 @@ def main():
     aliases = load(DATA / "alias.json", {})
     display_names = load(DATA / "display_names.json", {})
     notices_config = load_notices(ROOT)
+    calendar_config = load_calendar(ROOT)
     seasons = {}
     for f in sorted(DATA.glob("*/*/j*.json")):
         d = json.loads(f.read_text("utf-8"))
@@ -136,9 +138,8 @@ def main():
             schedules = []
             for path in sorted((DATA / temp / code / "proximas").glob("j*.json")):
                 schedule = apply_schedule_hold(prepare_schedule(load(path, {}), aliases, display_names), notices_config)
-                if schedule.get("jornada", 0) > max(jornadas):
-                    schedules.append(schedule)
-            upcoming = min(schedules, key=lambda x: x["jornada"]) if schedules else None
+                schedules.append(schedule)
+            upcoming = select_upcoming(schedules, jornadas, calendar_config)
             base = OUT / temp / code
             names = {}
             for j in jornadas.values():
@@ -154,7 +155,7 @@ def main():
             for tid, name in names.items():
                 extra = load(DATA / temp / code / "equipos" / f"{tid}.json", {})
                 render("equipo.html", base / "equipos" / f"{tid}.html", temporada=temp, div=div, nombre=name,
-                       row=rows.get(tid), hist=team_history(jornadas, tid), extra=extra, upcoming=upcoming_for_team(upcoming, tid))
+                       row=rows.get(tid), hist=team_history(jornadas, tid), extra=extra, upcoming=upcoming_for_team(select_upcoming(schedules, jornadas, calendar_config, tid), tid))
     render("index.html", OUT / "index.html", items=index)
     from build_unified import integrate
     integrate(ROOT, OUT, seasons, index, team_history, upcoming_for_team, prepare_schedule, aliases, display_names)

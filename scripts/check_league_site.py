@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from html import escape
+from calendar_order import load_calendar, select_upcoming
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,14 +20,17 @@ def check(code, count):
     league = (site / 'index.html').read_text('utf-8')
     assert 'Clasificación' in league
     schedules = [json.loads(p.read_text('utf-8')) for p in (directory / 'proximas').glob('j*.json')]
-    future = [d for d in schedules if d['jornada'] > latest['jornada']]
-    if future:
-        upcoming = min(future, key=lambda d: d['jornada'])
-        assert f'J{upcoming["jornada"]}' in league
-        for match in upcoming['partidos']:
-            for side in ('local', 'visitante'):
-                page = (site / 'equipos' / (match[side + '_id'] + '.html')).read_text('utf-8')
-                assert 'Próxima jornada' in page and match['hora'] in page
+    by_round={d['jornada']:d for d in rounds}
+    config=load_calendar(ROOT)
+    upcoming=select_upcoming(schedules,by_round,config)
+    if upcoming:
+        assert f'Próxima jornada · J{upcoming["jornada"]}' in league
     for row in latest['clasificacion']:
         assert (site / 'equipos' / (row['equipo_id'] + '.html')).is_file()
+        next_round=select_upcoming(schedules,by_round,config,row['equipo_id'])
+        if next_round and not next_round.get('suspendida'):
+            match=next((m for m in next_round['partidos'] if row['equipo_id'] in (m['local_id'],m['visitante_id'])),None)
+            if match:
+                page=(site/'equipos'/(row['equipo_id']+'.html')).read_text('utf-8')
+                assert 'Próxima jornada' in page and match['hora'] in page
     print(code, 'histórico, clasificación vigente y fichas OK')
