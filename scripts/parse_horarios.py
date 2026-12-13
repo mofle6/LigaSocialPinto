@@ -17,6 +17,8 @@ F7_FIELDS = {
 }
 
 def parse_f7_field(text):
+    if re.fullmatch(r"Campo:\s*Campo pendiente de asignar", text, re.I):
+        return "Campo pendiente de asignar", ""
     match = FIELD.search(text)
     if not match:
         raise ValueError('Formato de campo F7 no reconocido')
@@ -94,7 +96,7 @@ def parse(path):
         raise ValueError("No se encontró división, temporada o jornada")
     games = []
     for _, words in pages:
-        field_rows = sorted((w for w in words if w["text"] == "Campo:"), key=lambda w: w["top"])
+        field_rows = sorted((w for w in words if w["text"] in ("Campo:", "Campo:Campo")), key=lambda w: w["top"])
         previous = 0
         for fw in field_rows:
             top = fw["top"]
@@ -117,9 +119,16 @@ def parse(path):
             games.append({"local": local, "local_id": slug(local), "visitante": visitante, "visitante_id": slug(visitante), "fecha": date, "hora": times[0]["text"], "campo": field, "pista": court})
     if len(games) != 6:
         raise ValueError(f"Se esperaban 6 encuentros, encontrados {len(games)}")
-    rest = next((line[len("Descansa "):].strip() for line in lines if line.startswith("Descansa ")), None)
-    if rest is None:
-        rest = next((line[:-len(" Descansa")].strip() for line in lines if line.endswith(" Descansa")), None)
+    # Read the opposite team column, including both lines of a wrapped name.
+    rests = []
+    for _, words in pages:
+        for marker in (w for w in words if w["text"] == "Descansa"):
+            parts = [w for w in words if abs(w["top"] - marker["top"]) <= 13
+                     and (55 < w["x0"] < 260 if marker["x0"] > 300 else w["x0"] >= 370)]
+            rests.append(" ".join(w["text"] for w in parts))
+    if len(rests) > 1:
+        raise ValueError("Más de un descanso en la jornada")
+    rest = rests[0] if rests else None
     return {"temporada": head[3], "division": head[1].lower(), "jornada": int(jorn[1]), "fecha": min(g["fecha"] for g in games), "descansa": rest, "descansa_id": slug(rest) if rest else None, "partidos": games}
 
 if __name__ == "__main__":
