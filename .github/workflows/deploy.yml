@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -33,12 +34,12 @@ jobs:
 
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Instalar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -60,7 +61,7 @@ jobs:
           python scripts/import_pdfs.py "${args[@]}" | tee pdf-import-report.txt
 
       - name: Guardar informe y datos generados
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pdf-import
           path: |
@@ -86,13 +87,53 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Preparar web para publicar
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
           name: github-pages-${{ github.run_attempt }}
 
-      - name: Publicar en GitHub Pages
+      - name: Esperar a que el paquete esté disponible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for delay in 0 5 10 20 40 60; do
+            sleep "$delay"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --paginate --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false) | .id" > /tmp/pages-artifact-id && [[ -s /tmp/pages-artifact-id ]]; then
+              echo "Paquete disponible"
+              exit 0
+            fi
+          done
+          echo "::error::El paquete de Pages no está disponible"
+          exit 1
+
+      - name: Publicar en GitHub Pages (intento 1)
+        continue-on-error: true
         id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Esperar antes del segundo intento
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 15
+
+      - name: Publicar en GitHub Pages (intento 2)
+        if: steps.deployment.outcome == 'failure'
+        id: deployment_retry
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - name: Esperar antes del tercer intento
+        if: steps.deployment_retry.outcome == 'failure'
+        run: sleep 45
+
+      - name: Publicar en GitHub Pages (intento 3)
+        if: steps.deployment_retry.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
