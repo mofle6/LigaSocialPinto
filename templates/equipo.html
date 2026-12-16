@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import chips %}
+{% from "_macros.html" import chips, evolucion %}
 {% block title %}{{ nombre }} · {{ div.nombre }}{% endblock %}
 {% block content %}
 <div class="team-page">
@@ -47,6 +47,7 @@
                 <div><span>{{ upcoming.visitante }}</span></div>
               </div>
             </div>
+            {% if upcoming.previa %}<a class="fixture-preview" href="../{{ upcoming.previa }}">Ver previa del partido</a>{% endif %}
           {% endif %}
         {% else %}<p class="fixture-empty">Próxima jornada todavía no publicada.</p>{% endif %}
       </article>
@@ -67,6 +68,13 @@
       <div class="team-stat"><span>Perdidos</span><strong>{{ row.pp }}</strong></div>
     </div>
     {% if row.sancion %}<p class="muted team-sanction">Sanción: −{{ row.sancion }} puntos</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if serie and serie|length > 1 %}
+  <section class="team-panel team-evolution" aria-labelledby="evolucion-titulo">
+    <h2 id="evolucion-titulo">Evolución en la tabla</h2>
+    {{ evolucion([serie], equipos) }}
   </section>
   {% endif %}
 
