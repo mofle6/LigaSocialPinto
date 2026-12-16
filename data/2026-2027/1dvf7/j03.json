@@ -36,9 +36,9 @@
     {
       "local": "TEAM X REST KUNTUR WASI",
       "visitante": "UD SARAGOZA",
-      "goles_local": null,
-      "goles_visitante": null,
-      "estado": "suspendido",
+      "goles_local": 4,
+      "goles_visitante": 4,
+      "estado": "jugado",
       "local_id": "team-x-rest-kuntur-wasi",
       "visitante_id": "ud-saragoza"
     },
@@ -192,16 +192,17 @@
       "pos": 8,
       "equipo": "TEAM X REST KUNTUR WASI",
       "equipo_id": "team-x-rest-kuntur-wasi",
-      "pts": 3,
-      "pj": 2,
+      "pts": 4,
+      "pj": 3,
       "pg": 1,
-      "pe": 0,
+      "pe": 1,
       "pp": 1,
-      "gf": 4,
-      "gc": 4,
+      "gf": 8,
+      "gc": 8,
       "ultimos": [
         "G",
-        "P"
+        "P",
+        "E"
       ],
       "sancion": 0
     },
@@ -242,6 +243,24 @@
     },
     {
       "pos": 11,
+      "equipo": "UD SARAGOZA",
+      "equipo_id": "ud-saragoza",
+      "pts": 1,
+      "pj": 3,
+      "pg": 0,
+      "pe": 1,
+      "pp": 2,
+      "gf": 7,
+      "gc": 12,
+      "ultimos": [
+        "P",
+        "P",
+        "E"
+      ],
+      "sancion": 0
+    },
+    {
+      "pos": 12,
       "equipo": "MACHOTES DE ANTONIO",
       "equipo_id": "machotes-de-antonio",
       "pts": 0,
@@ -259,26 +278,9 @@
       "sancion": 0
     },
     {
-      "pos": 12,
+      "pos": 13,
       "equipo": "BORUSSIA DONUTS",
       "equipo_id": "borussia-donuts",
-      "pts": 0,
-      "pj": 2,
-      "pg": 0,
-      "pe": 0,
-      "pp": 2,
-      "gf": 3,
-      "gc": 8,
-      "ultimos": [
-        "P",
-        "P"
-      ],
-      "sancion": 0
-    },
-    {
-      "pos": 13,
-      "equipo": "UD SARAGOZA",
-      "equipo_id": "ud-saragoza",
       "pts": 0,
       "pj": 2,
       "pg": 0,
@@ -294,6 +296,12 @@
     }
   ],
   "descansa_id": "la-compania-del-balon",
-  "actualizacion_manual": "Suspensión confirmada 26/10/2026",
-  "origen": "pdfs/Clasificación_j3_f7_oro.pdf"
+  "origen": "pdfs/2026-2027/CLASIFICACION_1DVF7_J03_20261113.pdf",
+  "pdf_import": {
+    "version": [
+      "20261113",
+      1
+    ],
+    "sha256": "cbeac30927c36b3990c04a68f2e011519f8444547de43863c758defe04f8f4e7"
+  }
 }

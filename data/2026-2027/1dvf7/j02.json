@@ -284,5 +284,12 @@
     }
   ],
   "descansa_id": "el-inter-novella-garcia-old-rokers",
-  "origen": "pdfs/J2 1DF7 CLASIFICACIÓN.pdf"
+  "origen": "pdfs/2026-2027/CLASIFICACION_1DVF7_J02_20261109.pdf",
+  "pdf_import": {
+    "version": [
+      "20261109",
+      1
+    ],
+    "sha256": "b687ee4733d6b9b894087d34bac44e9507933f3f118055c9f6f668ced995ede0"
+  }
 }

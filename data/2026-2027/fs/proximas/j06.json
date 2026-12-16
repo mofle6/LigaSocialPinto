@@ -76,5 +76,13 @@
       "campo": "Pabellón Patricia Chamorro",
       "pista": ""
     }
-  ]
+  ],
+  "origen": "pdfs/2026-2027/HORARIOS_FS_J06_20261109.pdf",
+  "pdf_import": {
+    "version": [
+      "20261109",
+      1
+    ],
+    "sha256": "bc6260e0737b73f413f10d64e329f2c66c10b40c71e80f9877dbf7f1e1d76096"
+  }
 }

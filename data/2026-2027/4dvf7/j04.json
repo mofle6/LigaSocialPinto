@@ -62,7 +62,6 @@
     }
   ],
   "descansa": null,
-  "descansa_id": null,
   "clasificacion": [
     {
       "pos": 1,
@@ -293,5 +292,13 @@
       "sancion": 0
     }
   ],
-  "origen": "Clasificación J4 RFFM, 08/11/2026"
+  "descansa_id": null,
+  "origen": "pdfs/2026-2027/CLASIFICACION_4DVF7_J04_20261109.pdf",
+  "pdf_import": {
+    "version": [
+      "20261109",
+      1
+    ],
+    "sha256": "e5361170c203c068e8ddf89b46cc02fa0abced91388710630117c42594e31177"
+  }
 }

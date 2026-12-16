@@ -296,5 +296,12 @@
     }
   ],
   "descansa_id": "freefurgo-fc",
-  "origen": "pdfs/Clasificación_j3_f7_plata2.pdf"
+  "origen": "pdfs/2026-2027/CLASIFICACION_2DVF7_J03_20261109.pdf",
+  "pdf_import": {
+    "version": [
+      "20261109",
+      1
+    ],
+    "sha256": "b156d0ae28f09c058d93a0fb937d34722000ac874635f465b1653b33063f7a34"
+  }
 }

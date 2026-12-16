@@ -13,7 +13,7 @@
       "visitante_id": "dragones-fc",
       "fecha": "2026-11-15",
       "hora": "09:00",
-      "campo": "Príncipes de Asturias",
+      "campo": "Príncipes De Asturias",
       "pista": "C1"
     },
     {
@@ -23,7 +23,7 @@
       "visitante_id": "kamikazes-panpintao",
       "fecha": "2026-11-15",
       "hora": "10:05",
-      "campo": "Príncipes de Asturias",
+      "campo": "Príncipes De Asturias",
       "pista": "C1"
     },
     {
@@ -33,7 +33,7 @@
       "visitante_id": "freefurgo-fc",
       "fecha": "2026-11-15",
       "hora": "11:10",
-      "campo": "Príncipes de Asturias",
+      "campo": "Príncipes De Asturias",
       "pista": "C1"
     },
     {
@@ -43,7 +43,7 @@
       "visitante_id": "the-clover-ufos-burguer",
       "fecha": "2026-11-15",
       "hora": "12:15",
-      "campo": "Príncipes de Asturias",
+      "campo": "Príncipes De Asturias",
       "pista": "C1"
     },
     {
@@ -53,7 +53,7 @@
       "visitante_id": "p-s-veteranos-delaire-2000-sl",
       "fecha": "2026-11-15",
       "hora": "13:20",
-      "campo": "Príncipes de Asturias",
+      "campo": "Príncipes De Asturias",
       "pista": "C1"
     },
     {
@@ -63,8 +63,16 @@
       "visitante_id": "macaquinhios-fc",
       "fecha": "2026-11-15",
       "hora": "14:25",
-      "campo": "Príncipes de Asturias",
+      "campo": "Príncipes De Asturias",
       "pista": "C1"
     }
-  ]
+  ],
+  "origen": "pdfs/2026-2027/HORARIOS_2DVF7_J05_20261109.pdf",
+  "pdf_import": {
+    "version": [
+      "20261109",
+      1
+    ],
+    "sha256": "7f02dda67fa6ec5b43f3a0b829da6cd8efb4eb96304347560dc4204d3b48c355"
+  }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera la web estática en site/ a partir de data/."""
 import json, shutil, hashlib
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from notices import load_notices, active_notices, apply_schedule_hold
 from calendar_order import load_calendar, select_upcoming
@@ -137,7 +137,9 @@ def build_navidad(seasons):
         days = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
         single = f"{days[date.fromisoformat(dates[0]).weekday()]} {env.filters['fecha'](dates[0])}" if len(dates) == 1 else None
         render("copa_navidad.html", OUT / temp / "copa-navidad" / "index.html", temporada=temp, cup=cup, groups=groups, single_date=single)
-        summary[temp] = {"titulo": cup["competicion"], "finales": len(cup["finales"]), "dia": single}
+        # Lead the home page from publication until a week after the last final.
+        featured = date.today() <= date.fromisoformat(dates[-1]) + timedelta(days=7)
+        summary[temp] = {"titulo": cup["competicion"], "finales": len(cup["finales"]), "dia": single, "destacada": featured}
     return summary
 
 def main():

@@ -296,6 +296,12 @@
     }
   ],
   "descansa_id": "cristal-balas",
-  "actualizacion_manual": "Clasificacion_j3_3df7.pdf (26/10/2026 16:30)",
-  "origen": "pdfs/Clasificación_j3_f7_bronce2.pdf"
+  "origen": "pdfs/2026-2027/CLASIFICACION_3DVF7_J03_20261109.pdf",
+  "pdf_import": {
+    "version": [
+      "20261109",
+      1
+    ],
+    "sha256": "7a8feff48f73354d315273506aca168ed725ff67196e2f2cb109b8051fcb6922"
+  }
 }

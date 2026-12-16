@@ -79,11 +79,11 @@
       "equipo_id": "cofema-ferralia-f-s",
       "pts": 6,
       "pj": 2,
-      "gf": 19,
-      "gc": 5,
       "pg": 2,
       "pe": 0,
       "pp": 0,
+      "gf": 19,
+      "gc": 5,
       "ultimos": [
         "G",
         "G"
@@ -96,11 +96,11 @@
       "equipo_id": "ferreteria-teide-carpinteria",
       "pts": 6,
       "pj": 2,
-      "gf": 14,
-      "gc": 4,
       "pg": 2,
       "pe": 0,
       "pp": 0,
+      "gf": 14,
+      "gc": 4,
       "ultimos": [
         "G",
         "G"
@@ -113,11 +113,11 @@
       "equipo_id": "piemonte-calcio",
       "pts": 6,
       "pj": 2,
-      "gf": 8,
-      "gc": 5,
       "pg": 2,
       "pe": 0,
       "pp": 0,
+      "gf": 8,
+      "gc": 5,
       "ultimos": [
         "G",
         "G"
@@ -130,11 +130,11 @@
       "equipo_id": "bar-la-ostra-93",
       "pts": 6,
       "pj": 2,
-      "gf": 5,
-      "gc": 2,
       "pg": 2,
       "pe": 0,
       "pp": 0,
+      "gf": 5,
+      "gc": 2,
       "ultimos": [
         "G",
         "G"
@@ -147,11 +147,11 @@
       "equipo_id": "el-quiosco-del-betis",
       "pts": 3,
       "pj": 2,
-      "gf": 9,
-      "gc": 3,
       "pg": 1,
       "pe": 0,
       "pp": 1,
+      "gf": 9,
+      "gc": 3,
       "ultimos": [
         "P",
         "G"
@@ -164,11 +164,11 @@
       "equipo_id": "jachal",
       "pts": 3,
       "pj": 2,
-      "gf": 16,
-      "gc": 5,
       "pg": 1,
       "pe": 0,
       "pp": 1,
+      "gf": 16,
+      "gc": 5,
       "ultimos": [
         "G",
         "P"
@@ -181,11 +181,11 @@
       "equipo_id": "avv-caserio-de-perales",
       "pts": 3,
       "pj": 2,
-      "gf": 10,
-      "gc": 8,
       "pg": 1,
       "pe": 0,
       "pp": 1,
+      "gf": 10,
+      "gc": 8,
       "ultimos": [
         "G",
         "P"
@@ -198,11 +198,11 @@
       "equipo_id": "los-hunos",
       "pts": 3,
       "pj": 2,
-      "gf": 7,
-      "gc": 11,
       "pg": 1,
       "pe": 0,
       "pp": 1,
+      "gf": 7,
+      "gc": 11,
       "ultimos": [
         "P",
         "G"
@@ -215,11 +215,11 @@
       "equipo_id": "sporting-rosarito",
       "pts": 3,
       "pj": 2,
-      "gf": 4,
-      "gc": 8,
       "pg": 1,
       "pe": 0,
       "pp": 1,
+      "gf": 4,
+      "gc": 8,
       "ultimos": [
         "G",
         "P"
@@ -232,11 +232,11 @@
       "equipo_id": "tupa-fc",
       "pts": 1,
       "pj": 2,
-      "gf": 5,
-      "gc": 6,
       "pg": 0,
       "pe": 1,
       "pp": 1,
+      "gf": 5,
+      "gc": 6,
       "ultimos": [
         "P",
         "E"
@@ -249,11 +249,11 @@
       "equipo_id": "canitos-f-s-the-ufos-burguer",
       "pts": 1,
       "pj": 2,
-      "gf": 6,
-      "gc": 10,
       "pg": 0,
       "pe": 1,
       "pp": 1,
+      "gf": 6,
+      "gc": 10,
       "ultimos": [
         "P",
         "E"
@@ -266,11 +266,11 @@
       "equipo_id": "casa-palmi-fc",
       "pts": 0,
       "pj": 2,
-      "gf": 2,
-      "gc": 7,
       "pg": 0,
       "pe": 0,
       "pp": 2,
+      "gf": 2,
+      "gc": 7,
       "ultimos": [
         "P",
         "P"
@@ -283,11 +283,11 @@
       "equipo_id": "legendarios",
       "pts": 0,
       "pj": 2,
-      "gf": 4,
-      "gc": 18,
       "pg": 0,
       "pe": 0,
       "pp": 2,
+      "gf": 4,
+      "gc": 18,
       "ultimos": [
         "P",
         "P"
@@ -300,16 +300,24 @@
       "equipo_id": "ratas-cf",
       "pts": 0,
       "pj": 2,
-      "gf": 3,
-      "gc": 20,
       "pg": 0,
       "pe": 0,
       "pp": 2,
+      "gf": 3,
+      "gc": 20,
       "ultimos": [
         "P",
         "P"
       ],
       "sancion": 0
     }
-  ]
+  ],
+  "origen": "pdfs/2026-2027/CLASIFICACION_FS_J02_20261108.pdf",
+  "pdf_import": {
+    "version": [
+      "20261108",
+      1
+    ],
+    "sha256": "097b26fb39462edcee479db35dbd70f221881727eddf4842bdad70442da0550a"
+  }
 }
