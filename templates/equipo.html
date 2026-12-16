@@ -23,7 +23,8 @@
       <article class="fixture-card">
         <h2>Último partido</h2>
         {% if previous %}
-          <p class="fixture-league">{{ div.nombre }}</p>
+          <a class="fixture-link" href="../{{ previous.pagina }}">
+          <p class="fixture-league">{{ div.nombre }}<span class="match-kind-tag">Postpartido</span></p>
           <div class="fixture-content">
             <div class="fixture-time"><span>J{{ previous.n }}</span><span>{{ previous.fecha|fecha }}</span></div>
             <div class="fixture-teams">
@@ -31,15 +32,18 @@
               <div><span>{{ previous.rival if previous.casa else nombre }}</span><strong>{{ previous.gc if previous.casa else previous.gf }}</strong></div>
             </div>
           </div>
+          </a>
         {% else %}<p class="fixture-empty">Todavía no hay partidos con resultado.</p>{% endif %}
       </article>
       <article class="fixture-card">
         <h2>Próxima jornada</h2>
         {% if upcoming %}
-          <p class="fixture-league">{{ div.nombre }} · J{{ upcoming.jornada }}</p>
           {% if upcoming.descansa %}
+            <p class="fixture-league">{{ div.nombre }} · J{{ upcoming.jornada }}</p>
             <p class="fixture-empty">Descansa{% if upcoming.fecha %} · {{ upcoming.fecha|fecha }}{% endif %}</p>
           {% else %}
+            <a class="fixture-link" href="../{{ upcoming.pagina }}">
+            <p class="fixture-league">{{ div.nombre }} · J{{ upcoming.jornada }}<span class="match-kind-tag">Previa</span></p>
             <div class="fixture-content">
               <div class="fixture-time"><span>{{ upcoming.fecha|fecha }}</span><span>{{ upcoming.hora }}</span></div>
               <div class="fixture-teams">
@@ -47,7 +51,7 @@
                 <div><span>{{ upcoming.visitante }}</span></div>
               </div>
             </div>
-            {% if upcoming.previa %}<a class="fixture-preview" href="../{{ upcoming.previa }}">Ver previa del partido</a>{% endif %}
+            </a>
           {% endif %}
         {% else %}<p class="fixture-empty">Próxima jornada todavía no publicada.</p>{% endif %}
       </article>

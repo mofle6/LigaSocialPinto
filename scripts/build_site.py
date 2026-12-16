@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from notices import load_notices, active_notices, apply_schedule_hold
 from calendar_order import load_calendar, select_upcoming
+from match_pages import match_path, position_series, league_page, cup_page, side as team_side
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,61 +44,10 @@ def prepare_schedule(schedule, aliases, display_names):
             p[side + "_id"] = aliases.get(p[side], p[side + "_id"])
             p[side + "_corto"] = display_names.get(p[side + "_id"], p[side])
         if schedule.get("jornada") is not None:
-            p["previa"] = preview_path(schedule["jornada"], p["local_id"], p["visitante_id"])
+            p["pagina"] = match_path(schedule["jornada"], p["local_id"], p["visitante_id"])
     if schedule.get("descansa"):
         schedule["descansa_id"] = aliases.get(schedule["descansa"], schedule["descansa_id"])
     return schedule
-
-def preview_path(jornada, local_id, visitante_id):
-    """Path of a match preview, relative to the division folder."""
-    return f"previas/j{int(jornada):02d}-{local_id}-{visitante_id}.html"
-
-def position_series(jornadas, tid):
-    """League position after every round, for the evolution chart."""
-    series = []
-    for n in sorted(jornadas):
-        row = next((r for r in jornadas[n]["clasificacion"] if r["equipo_id"] == tid), None)
-        if row:
-            series.append({"n": n, "pos": row["pos"]})
-    return series
-
-def decimal(value):
-    return f"{value:.1f}".replace(".", ",")
-
-def preview_side(row, tid, name, short, jornadas):
-    """Comparable figures for one team; only team data, never people."""
-    side = {"id": tid, "nombre": name, "corto": short, "row": row, "serie": position_series(jornadas, tid)}
-    if row and row["pj"]:
-        side["gpp"] = row["gf"] / row["pj"]
-        side["gcpp"] = row["gc"] / row["pj"]
-        side["efectividad"] = round(100 * (3 * row["pg"] + row["pe"]) / (3 * row["pj"]))
-    return side
-
-def build_preview(match, schedule, last, jornadas):
-    rows = {r["equipo_id"]: r for r in last["clasificacion"]}
-    local = preview_side(rows.get(match["local_id"]), match["local_id"], match["local"], match.get("local_corto", match["local"]), jornadas)
-    visitante = preview_side(rows.get(match["visitante_id"]), match["visitante_id"], match["visitante"], match.get("visitante_corto", match["visitante"]), jornadas)
-    lines = []
-    def line(label, key, better, fmt=str, a=None, b=None):
-        a = a if a is not None else local.get(key)
-        b = b if b is not None else visitante.get(key)
-        win = None
-        if a is not None and b is not None and a != b:
-            win = "local" if (a < b) == (better == "low") else "visitante"
-        lines.append({"label": label, "local": "—" if a is None else fmt(a), "visitante": "—" if b is None else fmt(b), "mejor": win})
-    lr, vr = local["row"] or {}, visitante["row"] or {}
-    line("Posición", None, "low", lambda v: f"{v}.º", lr.get("pos"), vr.get("pos"))
-    line("Puntos", None, "high", str, lr.get("pts"), vr.get("pts"))
-    lines.append({"label": "Forma", "forma": True})
-    line("Partidos jugados", None, "none", str, lr.get("pj"), vr.get("pj"))
-    lines[-1]["mejor"] = None
-    lines.append({"label": "Ganados · Empatados · Perdidos", "local": f"{lr['pg']} · {lr['pe']} · {lr['pp']}" if lr else "—", "visitante": f"{vr['pg']} · {vr['pe']} · {vr['pp']}" if vr else "—", "mejor": None})
-    line("Goles por partido", "gpp", "high", decimal)
-    line("Goles encajados por partido", "gcpp", "low", decimal)
-    line("Efectividad", "efectividad", "high", lambda v: f"{v} %")
-    meetings = [h for h in team_history(jornadas, match["local_id"]) if not h["descansa"] and h["rival_id"] == match["visitante_id"]]
-    return {"partido": match, "jornada": schedule["jornada"], "fecha": match.get("fecha") or schedule.get("fecha"),
-            "local": local, "visitante": visitante, "lineas": lines, "enfrentamientos": meetings}
 
 def upcoming_for_team(schedule, tid):
     if not schedule or schedule.get("suspendida"):
@@ -157,7 +107,7 @@ def team_history(jornadas, tid):
             hist.append({"n": n, "fecha": j["fecha"], "descansa": False, "casa": home, "gf": gf, "gc": gc, "res": res,
                          "rival": p["visitante"] if home else p["local"],
                          "rival_id": p["visitante_id"] if home else p["local_id"],
-                         "rival_corto": p["visitante_corto"] if home else p["local_corto"], "estado": p.get("estado", "jugado"), "fecha_aplazada": p.get("fecha_aplazada"), "hora_aplazada": p.get("hora_aplazada")})
+                         "rival_corto": p["visitante_corto"] if home else p["local_corto"], "estado": p.get("estado", "jugado"), "fecha_aplazada": p.get("fecha_aplazada"), "hora_aplazada": p.get("hora_aplazada"), "pagina": match_path(n, p["local_id"], p["visitante_id"])})
     return hist
 
 NAVIDAD_LABELS = {"1dvf7": "Primera F7 · Oro", "2dvf7": "Segunda F7 · Plata", "3dvf7": "Tercera F7 · Bronce",
@@ -183,6 +133,15 @@ def build_navidad(seasons):
                     a, b = f["penaltis_local"], f["penaltis_visitante"]
                 winner = "local" if a > b else "visitante" if b > a else None
             f["campeon"] = winner
+            f["pagina"] = f"partidos/{f['division']}.html"
+            rows = {r["equipo_id"]: r for r in last["clasificacion"]}
+            sides = [team_side(f[k + "_id"], f[k], f[k + "_corto"], f"../../{f['division']}/equipos/{f[k + '_id']}.html") for k in ("local", "visitante")]
+            ctx = cup_page(f, "Final", f"{cup['competicion']} · {f['etiqueta']}", sides, [rows.get(x["id"]) for x in sides], True,
+                           division["jornadas"], f"../../{f['division']}/", len(last["clasificacion"]))
+            if winner:
+                ctx["resumen"] = f"Campeón: {f[winner]}"
+            render("partido.html", OUT / temp / "copa-navidad" / f["pagina"], temporada=temp, m=ctx,
+                   crumbs=[("Inicio", "../../../index.html"), (cup["competicion"], "../index.html")])
         f7 = [f for f in cup["finales"] if f["division"].endswith("dvf7")]
         others = [f for f in cup["finales"] if not f["division"].endswith("dvf7")]
         groups = [g for g in (("Fútbol 7", f7), (" y ".join(NAVIDAD_LABELS[f["division"]].replace("Primera F11", "Fútbol 11") for f in others), others)) if g[1]]
@@ -203,6 +162,35 @@ def write_manifest():
                 "background_color": "#f5f8f6", "theme_color": "#0b7a43",
                 "icons": [{"src": f"assets/icons/icono-{s}.png", "sizes": f"{s}x{s}", "type": "image/png", "purpose": "any maskable"} for s in (192, 512)]}
     (OUT / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def build_copa_f7_pages(seasons, display_names):
+    """One PREVIA or POSTPARTIDO page per official Copa F7 match with both teams known.
+    Ids follow OfficialCup.matches in assets/copa-f7/motor.js."""
+    for source in sorted((DATA / "copa").glob("*/competicion.json")):
+        cup = load(source, {})
+        temp = cup["temporada"]
+        teams = {}
+        for code, division in seasons.get(temp, {}).items():
+            if code in ("f11", "fs"):
+                continue
+            last = division["jornadas"][max(division["jornadas"])]
+            for r in last["clasificacion"]:
+                teams[r["equipo"]] = (code, {**r, "liga": NAVIDAD_LABELS[code]})
+        for stage, rnd in enumerate(cup["rondas"]):
+            for i, m in enumerate(rnd.get("partidos") or []):
+                if m.get("local") not in teams or m.get("visitante") not in teams:
+                    continue
+                mid = f"O{i + 1}" if stage == 0 else f"O{stage}-{i + 1}"
+                (lc, lr), (vc, vr) = teams[m["local"]], teams[m["visitante"]]
+                sides = [team_side(r["equipo_id"], r["equipo"], display_names.get(r["equipo_id"], r["equipo"]), f"../../{c}/equipos/{r['equipo_id']}.html") for c, r in ((lc, lr), (vc, vr))]
+                same = lc == vc
+                jornadas = seasons[temp][lc]["jornadas"]
+                ctx = cup_page({**m, "fecha": m.get("fecha") or rnd.get("fecha")}, rnd["nombre"], f"Copa F7 · {rnd['nombre']}", sides, [lr, vr], same,
+                               jornadas if same else None, f"../../{lc}/", len(jornadas[max(jornadas)]["clasificacion"]))
+                if ctx["marcador"] and m.get("clasificado"):
+                    ctx["resumen"] = ("Campeón: " if stage == len(cup["rondas"]) - 1 else "Clasificado: ") + m["clasificado"]
+                render("partido.html", OUT / temp / "copa-f7" / "partidos" / f"{mid}.html", temporada=temp, m=ctx,
+                       crumbs=[("Inicio", "../../../index.html"), ("Fútbol 7", "../../../index.html#f7"), ("Copa F7", "../index.html")])
 
 def main():
     aliases = load(DATA / "alias.json", {})
@@ -246,27 +234,37 @@ def main():
             names.update({r["equipo_id"]: r["equipo"] for r in last["clasificacion"]})
             index.append({"temporada": temp, "code": code, "nombre": div["nombre"], "ultima": last})
 
+            for n, j in jornadas.items():
+                for p in j["partidos"]:
+                    p["pagina"] = match_path(n, p["local_id"], p["visitante_id"])
             render("division.html", base / "index.html", temporada=temp, div=div, last=last, jornadas=sorted(jornadas), upcoming=upcoming, avisos=active_notices(notices_config, temp, code))
             for n, j in jornadas.items():
                 render("jornada.html", base / f"jornada-{n:02d}.html", temporada=temp, div=div, j=j)
             rows = {r["equipo_id"]: r for r in last["clasificacion"]}
-            previews = {}
-            def add_previews(schedule):
-                if schedule and not schedule.get("suspendida"):
-                    for p in schedule["partidos"]:
-                        previews.setdefault(p["previa"], (p, schedule))
-            add_previews(upcoming)
             for tid, name in names.items():
                 extra = load(DATA / temp / code / "equipos" / f"{tid}.json", {})
-                team_schedule = select_upcoming(schedules, jornadas, calendar_config, tid)
-                add_previews(team_schedule)
                 render("equipo.html", base / "equipos" / f"{tid}.html", temporada=temp, div=div, nombre=name,
-                       row=rows.get(tid), hist=team_history(jornadas, tid), extra=extra, upcoming=upcoming_for_team(team_schedule, tid),
+                       row=rows.get(tid), hist=team_history(jornadas, tid), extra=extra,
+                       upcoming=upcoming_for_team(select_upcoming(schedules, jornadas, calendar_config, tid), tid),
                        serie=position_series(jornadas, tid), equipos=len(last["clasificacion"]))
-            for path, (match, schedule) in previews.items():
-                render("previa.html", base / path, temporada=temp, div=div, last=last, equipos=len(last["clasificacion"]),
-                       pv=build_preview(match, schedule, last, jornadas))
+            # One page per match: results from each round's PDF, kick-off details from the timetables.
+            by_round = {s["jornada"]: s for s in schedules}
+            pages = {}
+            for n in sorted(jornadas):
+                for p in jornadas[n]["partidos"]:
+                    timed = next((m for m in by_round.get(n, {}).get("partidos", []) if m.get("pagina") == p["pagina"]), None)
+                    pages[p["pagina"]] = (n, p, timed)
+            for s in schedules:
+                for m in s["partidos"]:
+                    if m.get("pagina"):
+                        pages.setdefault(m["pagina"], (s["jornada"], None, {**m, "fecha": m.get("fecha") or s.get("fecha")}))
+            for path, (n, result, timed) in pages.items():
+                if timed and not timed.get("fecha"):
+                    timed = {**timed, "fecha": by_round.get(n, {}).get("fecha")}
+                render("partido.html", base / path, temporada=temp, div=div, liga=True,
+                       m=league_page(n, result, timed, jornadas, last, div["nombre"]))
     navidad = build_navidad(seasons)
+    build_copa_f7_pages(seasons, display_names)
     render("index.html", OUT / "index.html", items=index, navidad=navidad)
     from build_unified import integrate
     integrate(ROOT, OUT, seasons, index, team_history, upcoming_for_team, prepare_schedule, aliases, display_names, navidad=navidad)

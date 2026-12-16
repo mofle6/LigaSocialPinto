@@ -39,7 +39,7 @@ def integrate(root,out,seasons,index,history_for,upcoming_for,prepare,aliases,di
         home=os.path.relpath(out/'index.html',page.parent).replace('\\','/')
         title=re.search(r'<h1[^>]*>(.*?)</h1>',text,re.S)
         label=html.unescape(re.sub('<[^>]+>','',title[1])) if title else None
-        breadcrumb=crumbs(home,code,label if page.name!='index.html' else None,team or 'previas' in parts)
+        breadcrumb=crumbs(home,code,label if page.name!='index.html' else None,team or 'partidos' in parts)
         text=re.sub(r'<p class="crumbs">.*?</p>',lambda _:breadcrumb,text,count=1,flags=re.S)
         tid=cup_ids.get((season,code,page.stem)) if team else None
         if tid:

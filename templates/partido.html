@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chips, evolucion %}
+{% block title %}{{ 'Postpartido' if m.tipo == 'postpartido' else 'Previa' }} · {{ m.local.nombre }} – {{ m.visitante.nombre }}{% endblock %}
+{% macro crest(s) %}<img class="preview-crest" src="{{ root }}assets/logos/{{ 'KAMIKAZES-LOGO.png' if s.id == 'kamikazes-panpintao' else 'LOGO_NO_DISPOBILE.png' }}" alt="" width="72" height="72" onerror="this.onerror=null;this.src=&#39;{{ root }}assets/logos/logo-no-disponible.svg&#39;">{% endmacro %}
+{% macro delta(c) %}{% if c %} <small class="delta {{ c.clase }}">{{ c.texto }}</small>{% endif %}{% endmacro %}
+{% block content %}
+<div class="preview-page">
+{% if liga %}<p class="crumbs"><a href="../index.html">← {{ div.nombre }}</a></p>
+{% else %}<nav class="breadcrumbs" aria-label="Ruta de navegación"><ol>{% for label, href in crumbs %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}<li><span aria-current="page">{{ m.titulo }}</span></li></ol></nav>{% endif %}
+<p class="match-kind {{ m.tipo }}">{{ 'Postpartido' if m.tipo == 'postpartido' else 'Previa' }}</p>
+<h1>{{ m.titulo }}</h1>
+<section class="preview-hero" aria-label="Partido">
+  <a class="preview-team{% if m.ganador == 'local' %} win{% endif %}" href="{{ m.local.href }}">{{ crest(m.local) }}<span class="name-full">{{ m.local.nombre }}</span><span class="name-short">{{ m.local.corto }}</span></a>
+  <div class="preview-when">
+  {% if m.marcador %}
+    <strong class="final-score">{{ m.marcador.local }} – {{ m.marcador.visitante }}</strong>
+    {% if m.marcador.penaltis %}<span>Penaltis {{ m.marcador.penaltis }}</span>{% endif %}
+    <span>Final{% if m.fecha %} · {{ m.fecha|fecha }}{% endif %}</span>
+  {% else %}
+    <strong>{{ m.hora or '—' }}</strong>
+    <span>{% if m.estado %}{{ m.estado }}{% if m.fecha and m.estado == 'Aplazado' %} al {{ m.fecha|fecha }}{% endif %}{% elif m.fecha %}{{ m.fecha|fecha }}{% else %}Fecha por confirmar{% endif %}</span>
+  {% endif %}
+  {% if m.campo %}<small>{{ m.campo }}{% if m.pista %} · {{ m.pista }}{% endif %}</small>{% endif %}
+  </div>
+  <a class="preview-team{% if m.ganador == 'visitante' %} win{% endif %}" href="{{ m.visitante.href }}">{{ crest(m.visitante) }}<span class="name-full">{{ m.visitante.nombre }}</span><span class="name-short">{{ m.visitante.corto }}</span></a>
+</section>
+<p class="muted preview-note">{{ m.competicion }}{% if m.resumen %} · <strong>{{ m.resumen }}</strong>{% endif %}{% if not m.marcador %} · Horarios sujetos a cambios{% endif %}</p>
+
+{% for sec in m.secciones %}
+<section class="team-panel preview-compare" aria-labelledby="sec-{{ loop.index }}">
+  <h2 id="sec-{{ loop.index }}">{{ sec.titulo }}</h2>
+  <table class="compare">
+  <thead><tr><th scope="col" class="side">{{ m.local.corto }}</th><th scope="col">Estadística</th><th scope="col" class="side">{{ m.visitante.corto }}</th></tr></thead>
+  <tbody>
+  {% for l in sec.lineas %}
+    {% if l.forma %}
+    <tr><td>{{ chips(l.local) }}</td><th scope="row">{{ l.label }}</th><td>{{ chips(l.visitante) }}</td></tr>
+    {% else %}
+    <tr><td class="{% if l.mejor == 'local' %}best{% endif %}">{{ l.local }}{{ delta(l.cambio.local if l.cambio else none) }}</td><th scope="row">{{ l.label }}</th><td class="{% if l.mejor == 'visitante' %}best{% endif %}">{{ l.visitante }}{{ delta(l.cambio.visitante if l.cambio else none) }}</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+  </table>
+  <p class="muted preview-foot">{{ sec.nota }} Forma: de más reciente a más antiguo. Efectividad: puntos conseguidos sobre los posibles, sin contar sanciones.</p>
+</section>
+{% endfor %}
+
+{% if m.enfrentamientos is defined %}
+<section class="team-panel" aria-labelledby="enfrentamientos">
+  <h2 id="enfrentamientos">{{ 'Otros enfrentamientos' if m.tipo == 'postpartido' else 'Enfrentamientos' }} esta temporada en liga</h2>
+  {% if m.enfrentamientos %}
+  <ul class="matches">
+  {% for e in m.enfrentamientos %}
+    <li class="match-row"><a class="match-link" href="{{ e.href }}"><span class="h">{{ e.local }}</span><span class="schedule-meta">{% if e.marcador %}<span class="score">{{ e.marcador.local }} – {{ e.marcador.visitante }}</span>{% else %}<span class="score pend">{{ e.estado or 'Pendiente' }}</span>{% endif %}<small>J{{ e.jornada }} · {{ e.fecha|fecha }}</small></span><span>{{ e.visitante }}</span></a></li>
+  {% endfor %}
+  </ul>
+  {% else %}<p class="muted">{{ 'No se han vuelto a enfrentar.' if m.tipo == 'postpartido' else 'Primer enfrentamiento de la temporada.' }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if m.series and (m.series[0]|length > 1 or m.series[1]|length > 1) %}
+<section class="team-panel team-evolution" aria-labelledby="evolucion-titulo">
+  <h2 id="evolucion-titulo">Evolución en la tabla</h2>
+  {{ evolucion(m.series, m.equipos, [m.local.corto, m.visitante.corto]) }}
+</section>
+{% endif %}
+</div>
+{% endblock %}

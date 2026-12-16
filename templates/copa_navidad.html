@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ cup.competicion }} · {{ temporada }}{% endblock %}
-{% macro team(f, side) %}{% set won = f.campeon == side %}<div class="navidad-team{% if won %} win{% endif %}"><a href="../{{ f.division }}/equipos/{{ f[side ~ '_id'] }}.html"><span class="name-full">{{ f[side] }}</span><span class="name-short">{{ f[side ~ '_corto'] }}</span>{% if won %} <span class="navidad-champion">Campeón</span>{% endif %}</a><span class="navidad-score">{% if f.estado == 'jugado' %}{{ f['goles_' ~ side] }}{% else %}–{% endif %}</span></div>{% endmacro %}
+{% macro team(f, side) %}{% set won = f.campeon == side %}<div class="navidad-team{% if won %} win{% endif %}"><span class="navidad-name"><span class="name-full">{{ f[side] }}</span><span class="name-short">{{ f[side ~ '_corto'] }}</span>{% if won %} <span class="navidad-champion">Campeón</span>{% endif %}</span><span class="navidad-score">{% if f.estado == 'jugado' %}{{ f['goles_' ~ side] }}{% else %}–{% endif %}</span></div>{% endmacro %}
 {% block content %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}index.html">Inicio</a></li><li><span aria-current="page">{{ cup.competicion }}</span></li></ol></nav>
 <h1>{{ cup.competicion }}</h1>
@@ -10,12 +10,12 @@
 <div class="section-heading"><h2>{{ title }}</h2><span>{{ finals|length }} final{{ 'es' if finals|length != 1 else '' }}</span></div>
 <div class="navidad-grid">
 {% for f in finals %}
-<article class="navidad-final">
+<a class="navidad-final navidad-link" href="{{ f.pagina }}">
 <header><strong>{{ f.etiqueta }}</strong><span>{% if f.estado == 'jugado' %}Finalizada · {{ f.fecha|fecha }}{% elif f.estado == 'aplazado' %}Aplazada{% else %}{% if not single_date %}{{ f.fecha|fecha }} · {% endif %}{{ f.hora }}{% endif %}</span></header>
 {{ team(f, 'local') }}
 {{ team(f, 'visitante') }}
-<footer>{% if f.estado == 'jugado' and f.get('penaltis_local') is not none %}Penaltis {{ f.penaltis_local }}–{{ f.penaltis_visitante }} · {% endif %}{{ f.campo }}</footer>
-</article>
+<footer>{% if f.estado == 'jugado' and f.get('penaltis_local') is not none %}Penaltis {{ f.penaltis_local }}–{{ f.penaltis_visitante }} · {% endif %}{{ f.campo }}<span class="match-kind-tag">{{ 'Postpartido' if f.estado == 'jugado' else 'Previa' }}</span></footer>
+</a>
 {% endfor %}
 </div>
 </section>

@@ -16,7 +16,7 @@
 {% endmacro %}
 
 {% macro leyenda(rows) %}{% set ns = namespace(seen='') %}{% for r in rows %}{% for c in r.ultimos or [] %}{% set ns.seen = ns.seen ~ c %}{% endfor %}{% endfor %}{% set seen = ns.seen %}
-<p class="table-legend" aria-label="Leyenda de la clasificación"><span><i class="legend-zone up" aria-hidden="true"></i>Puestos de ascenso</span><span><i class="legend-zone down" aria-hidden="true"></i>Puestos de descenso</span>{% for c, label in [('G', 'Ganado'), ('E', 'Empatado'), ('P', 'Perdido'), ('D', 'Descansa'), ('A', 'Aplazado'), ('S', 'Suspendido'), ('?', 'Pendiente de resultado')] if c in seen or c in 'GEP' %}<span><span class="chip {{ 'pending' if c == '?' else c }}" aria-hidden="true">{{ c }}</span>{{ label }}</span>{% endfor %}<span class="legend-note">Últimos: de más reciente a más antiguo</span></p>
+<p class="table-legend" aria-label="Leyenda de la clasificación"><span><i class="legend-zone up" aria-hidden="true"></i>Ascenso</span><span><i class="legend-zone down" aria-hidden="true"></i>Descenso</span><span class="legend-form">{% for c, label in [('G', 'ganado'), ('E', 'empate'), ('P', 'perdido'), ('D', 'descansa'), ('A', 'aplazado'), ('S', 'suspendido'), ('?', 'pendiente')] if c in seen or c in 'GEP' %}<span><b class="mini {{ 'pending' if c == '?' else c }}">{{ c }}</b>{{ label }}</span>{% endfor %}</span></p>
 {% endmacro %}
 
 {% macro evolucion(series, total, labels=none) %}{% set n = namespace(max=1, min=999) %}{% for s in series %}{% for p in s %}{% if p.n > n.max %}{% set n.max = p.n %}{% endif %}{% if p.n < n.min %}{% set n.min = p.n %}{% endif %}{% endfor %}{% endfor %}{% set span = (n.max - n.min) or 1 %}{% set total = total if total > 1 else 2 %}
@@ -33,11 +33,11 @@
 
 {% macro resultados(j) %}
 <ul class="matches">
-{% for p in j.partidos %}<li>
-<a class="h" href="equipos/{{ p.local_id }}.html"><span class="name-full">{{ p.local }}</span><span class="name-short">{{ p.local_corto|default(p.local) }}</span></a>
-{% if p.estado == 'jugado' %}<span class="score">{{ p.goles_local }} – {{ p.goles_visitante }}</span>{% elif p.estado == 'suspendido' %}<span class="score pend" title="Partido suspendido">S · Suspendido</span>{% elif p.estado == 'aplazado' %}<span class="score pend" title="Partido aplazado al {{ p.fecha_aplazada|fecha }} a las {{ p.hora_aplazada }}">Aplazado · {{ p.fecha_aplazada|fecha }} {{ p.hora_aplazada }}</span>{% else %}<span class="score pend" title="Resultado todavía no publicado">Pendiente</span>{% endif %}
-<a href="equipos/{{ p.visitante_id }}.html"><span class="name-full">{{ p.visitante }}</span><span class="name-short">{{ p.visitante_corto|default(p.visitante) }}</span></a>
-</li>{% endfor %}
+{% for p in j.partidos %}<li class="match-row"><a class="match-link" href="{{ p.pagina }}">
+<span class="h"><span class="name-full">{{ p.local }}</span><span class="name-short">{{ p.local_corto|default(p.local) }}</span></span>
+<span class="schedule-meta">{% if p.estado == 'jugado' %}<span class="score">{{ p.goles_local }} – {{ p.goles_visitante }}</span>{% elif p.estado == 'suspendido' %}<span class="score pend">S · Suspendido</span>{% elif p.estado == 'aplazado' %}<span class="score pend">Aplazado · {{ p.fecha_aplazada|fecha }} {{ p.hora_aplazada }}</span>{% else %}<span class="score pend">Pendiente</span>{% endif %}<small class="match-kind-tag">{{ 'Postpartido' if p.estado == 'jugado' else 'Previa' }}</small></span>
+<span><span class="name-full">{{ p.visitante }}</span><span class="name-short">{{ p.visitante_corto|default(p.visitante) }}</span></span>
+</a></li>{% endfor %}
 {% if j.descansa %}<li class="rest">Descansa: <a href="equipos/{{ j.descansa_id }}.html"><span class="name-full">{{ j.descansa }}</span><span class="name-short">{{ j.descansa_corto|default(j.descansa) }}</span></a></li>{% endif %}
 </ul>
 {% endmacro %}
