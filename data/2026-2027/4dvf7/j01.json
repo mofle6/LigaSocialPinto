@@ -16,6 +16,15 @@
       "visitante_id": "akagami-fc"
     },
     {
+      "local": "BAYERN DE LOS CAIDOS FC",
+      "visitante": "PADRENETA FC",
+      "goles_local": 10,
+      "goles_visitante": 1,
+      "estado": "jugado",
+      "local_id": "bayern-de-los-caidos-fc",
+      "visitante_id": "padreneta-fc"
+    },
+    {
       "local": "NOTTINGHAM MIEDO",
       "visitante": "BEBESIKTAS",
       "goles_local": 1,
@@ -23,15 +32,6 @@
       "estado": "jugado",
       "local_id": "nottingham-miedo",
       "visitante_id": "bebesiktas"
-    },
-    {
-      "local": "FC VIRGEN DE LA ASUNCION",
-      "visitante": "ESFINGER DE MILAN",
-      "goles_local": 5,
-      "goles_visitante": 0,
-      "estado": "jugado",
-      "local_id": "fc-virgen-de-la-asuncion",
-      "visitante_id": "esfinger-de-milan"
     },
     {
       "local": "CELTIC DE PINTO",
@@ -43,13 +43,13 @@
       "visitante_id": "neo-bareta"
     },
     {
-      "local": "BAYERN DE LOS CAIDOS FC",
-      "visitante": "PADRENETA FC",
-      "goles_local": 10,
-      "goles_visitante": 1,
+      "local": "FC VIRGEN DE LA ASUNCION",
+      "visitante": "ESFINGER DE MILAN",
+      "goles_local": 5,
+      "goles_visitante": 0,
       "estado": "jugado",
-      "local_id": "bayern-de-los-caidos-fc",
-      "visitante_id": "padreneta-fc"
+      "local_id": "fc-virgen-de-la-asuncion",
+      "visitante_id": "esfinger-de-milan"
     },
     {
       "local": "UNITED FC",
@@ -64,7 +64,6 @@
   "descansa": null,
   "clasificacion": [
     {
-      "pos": 1,
       "equipo": "BAYERN DE LOS CAIDOS FC",
       "equipo_id": "bayern-de-los-caidos-fc",
       "pts": 3,
@@ -77,10 +76,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 1
     },
     {
-      "pos": 2,
       "equipo": "BEBESIKTAS",
       "equipo_id": "bebesiktas",
       "pts": 3,
@@ -93,10 +92,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 2
     },
     {
-      "pos": 3,
       "equipo": "FC VIRGEN DE LA ASUNCION",
       "equipo_id": "fc-virgen-de-la-asuncion",
       "pts": 3,
@@ -109,10 +108,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 3
     },
     {
-      "pos": 4,
       "equipo": "ADYCTOS FC",
       "equipo_id": "adyctos-fc",
       "pts": 3,
@@ -125,10 +124,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 4
     },
     {
-      "pos": 5,
       "equipo": "CELTIC DE PINTO",
       "equipo_id": "celtic-de-pinto",
       "pts": 3,
@@ -141,10 +140,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 5
     },
     {
-      "pos": 6,
       "equipo": "UNITED FC",
       "equipo_id": "united-fc",
       "pts": 3,
@@ -157,10 +156,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 6
     },
     {
-      "pos": 7,
       "equipo": "AKAGAMI FC",
       "equipo_id": "akagami-fc",
       "pts": 0,
@@ -173,10 +172,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 7
     },
     {
-      "pos": 8,
       "equipo": "NEO BARETA",
       "equipo_id": "neo-bareta",
       "pts": 0,
@@ -189,10 +188,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 8
     },
     {
-      "pos": 9,
       "equipo": "AGRUPA2",
       "equipo_id": "agrupa2",
       "pts": 0,
@@ -205,10 +204,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 9
     },
     {
-      "pos": 10,
       "equipo": "NOTTINGHAM MIEDO",
       "equipo_id": "nottingham-miedo",
       "pts": 0,
@@ -221,10 +220,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 10
     },
     {
-      "pos": 11,
       "equipo": "ESFINGER DE MILAN",
       "equipo_id": "esfinger-de-milan",
       "pts": 0,
@@ -237,10 +236,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 11
     },
     {
-      "pos": 12,
       "equipo": "PADRENETA FC",
       "equipo_id": "padreneta-fc",
       "pts": 0,
@@ -253,16 +252,11 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 12
     }
   ],
   "descansa_id": null,
-  "origen": "pdfs/2026-2027/CLASIFICACION_4DVF7_J01_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "f5e2f56d54b7039f3a51577b6311d67bbdb7e24423971dc0bd3acae8bc4cb24f"
-  }
+  "origen": "Jornada 1 4ª.pdf (aportado por usuario)",
+  "reconstruida_manualmente": true
 }

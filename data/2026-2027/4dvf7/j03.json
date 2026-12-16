@@ -281,12 +281,5 @@
     }
   ],
   "descansa_id": null,
-  "origen": "pdfs/2026-2027/CLASIFICACION_4DVF7_J03_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "cdb975223a6d5e0e833329e84c62e8e419a132891e944887c9d908373475477a"
-  }
+  "origen": "pdfs/Clasificación_j3_f7_zinc2.pdf"
 }

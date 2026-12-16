@@ -9,9 +9,9 @@
     {
       "local": "GALACTICOS DEL LOCAL",
       "visitante": "CC JUNIORS",
-      "goles_local": 3,
-      "goles_visitante": 2,
-      "estado": "jugado",
+      "goles_local": null,
+      "goles_visitante": null,
+      "estado": "sin_resultado",
       "local_id": "galacticos-del-local",
       "visitante_id": "cc-juniors"
     },
@@ -82,23 +82,6 @@
     },
     {
       "pos": 2,
-      "equipo": "GALACTICOS DEL LOCAL",
-      "equipo_id": "galacticos-del-local",
-      "pts": 6,
-      "pj": 2,
-      "pg": 2,
-      "pe": 0,
-      "pp": 0,
-      "gf": 5,
-      "gc": 3,
-      "ultimos": [
-        "G",
-        "G"
-      ],
-      "sancion": 0
-    },
-    {
-      "pos": 3,
       "equipo": "LOS SOLFABIRRAS",
       "equipo_id": "los-solfabirras",
       "pts": 6,
@@ -115,7 +98,7 @@
       "sancion": 0
     },
     {
-      "pos": 4,
+      "pos": 3,
       "equipo": "P.S. VETERANOS/DELAIRE 2000, SL",
       "equipo_id": "p-s-veteranos-delaire-2000-sl",
       "pts": 3,
@@ -132,7 +115,7 @@
       "sancion": 0
     },
     {
-      "pos": 5,
+      "pos": 4,
       "equipo": "KAMIKAZES-PANPINTAO",
       "equipo_id": "kamikazes-panpintao",
       "pts": 3,
@@ -148,7 +131,7 @@
       "sancion": 0
     },
     {
-      "pos": 6,
+      "pos": 5,
       "equipo": "FREEFURGO FC",
       "equipo_id": "freefurgo-fc",
       "pts": 3,
@@ -165,7 +148,7 @@
       "sancion": 0
     },
     {
-      "pos": 7,
+      "pos": 6,
       "equipo": "FAVELA SEVEN",
       "equipo_id": "favela-seven",
       "pts": 3,
@@ -174,6 +157,22 @@
       "pe": 0,
       "pp": 0,
       "gf": 3,
+      "gc": 1,
+      "ultimos": [
+        "G"
+      ],
+      "sancion": 0
+    },
+    {
+      "pos": 7,
+      "equipo": "GALACTICOS DEL LOCAL",
+      "equipo_id": "galacticos-del-local",
+      "pts": 3,
+      "pj": 1,
+      "pg": 1,
+      "pe": 0,
+      "pp": 0,
+      "gf": 2,
       "gc": 1,
       "ultimos": [
         "G"
@@ -219,14 +218,13 @@
       "equipo": "CC JUNIORS",
       "equipo_id": "cc-juniors",
       "pts": 0,
-      "pj": 2,
+      "pj": 1,
       "pg": 0,
       "pe": 0,
-      "pp": 2,
-      "gf": 3,
-      "gc": 6,
+      "pp": 1,
+      "gf": 1,
+      "gc": 3,
       "ultimos": [
-        "P",
         "P"
       ],
       "sancion": 0
@@ -284,12 +282,5 @@
     }
   ],
   "descansa_id": "favela-seven",
-  "origen": "pdfs/2026-2027/CLASIFICACION_2DVF7_J02_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "55c492ab396b2f08132b0f161983d0020ef7e8eb36d694a36913994084808a23"
-  }
+  "origen": "pdfs/J2_2DF7_CLASIFICACION.pdf"
 }

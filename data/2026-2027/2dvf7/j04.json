@@ -62,6 +62,7 @@
     }
   ],
   "descansa": "GALACTICOS DEL LOCAL",
+  "descansa_id": "galacticos-del-local",
   "clasificacion": [
     {
       "pos": 1,
@@ -307,13 +308,5 @@
       "sancion": 0
     }
   ],
-  "descansa_id": "galacticos-del-local",
-  "origen": "pdfs/2026-2027/CLASIFICACION_2DVF7_J04_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "e1b27bdb4ef95f9c3853ee9ab1314e38cdc7cb4cb92848146d57489012c3553a"
-  }
+  "origen": "Clasificación J4 RFFM, 08/11/2026"
 }

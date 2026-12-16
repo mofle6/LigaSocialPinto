@@ -284,12 +284,6 @@
     }
   ],
   "descansa_id": "chelofe",
-  "origen": "pdfs/2026-2027/CLASIFICACION_3DVF7_J02_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "96d52f13ae5bee62d66fdd0567a76ee352f753ae308e2995a7f65a6dc183c191"
-  }
+  "actualizacion_manual": "Clasificación J2 3DVF7, 27/10/2026 11:30",
+  "origen": "pdfs/J2 3DF7 CLASIFICACIÓN.pdf"
 }

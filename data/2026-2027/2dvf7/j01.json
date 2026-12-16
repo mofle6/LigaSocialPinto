@@ -25,15 +25,6 @@
       "visitante_id": "galacticos-del-local"
     },
     {
-      "local": "MALUEMDO",
-      "visitante": "DRAGONES FC",
-      "goles_local": 3,
-      "goles_visitante": 1,
-      "estado": "jugado",
-      "local_id": "maluemdo",
-      "visitante_id": "dragones-fc"
-    },
-    {
       "local": "LOS SOLFABIRRAS",
       "visitante": "MACAQUINHIOS FC",
       "goles_local": 3,
@@ -59,6 +50,15 @@
       "estado": "jugado",
       "local_id": "freefurgo-fc",
       "visitante_id": "the-clover-ufos-burguer"
+    },
+    {
+      "local": "MALUEMDO",
+      "visitante": "DRAGONES FC",
+      "goles_local": 3,
+      "goles_visitante": 1,
+      "estado": "jugado",
+      "local_id": "maluemdo",
+      "visitante_id": "dragones-fc"
     }
   ],
   "descansa": "KAMIKAZES-PANPINTAO",
@@ -271,12 +271,6 @@
     }
   ],
   "descansa_id": "kamikazes-panpintao",
-  "origen": "pdfs/2026-2027/CLASIFICACION_2DVF7_J01_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "25cf50ad0a4778a9e6916c0a0677969e5e62614580003db03c95c3ec801cecf9"
-  }
+  "origen": "pdfs/J1 2DF7 CLASIFICACIÓN.pdf",
+  "reconstruida_manualmente": true
 }

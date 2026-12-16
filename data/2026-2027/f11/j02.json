@@ -9,46 +9,46 @@
     {
       "local": "BURGUER ANTEUX",
       "visitante": "TESEPE C.F.",
-      "goles_local": 1,
-      "goles_visitante": 4,
       "local_id": "burguer-anteux",
       "visitante_id": "tesepe-c-f",
+      "goles_local": 1,
+      "goles_visitante": 4,
       "estado": "jugado"
     },
     {
       "local": "EL SALVADOR TATTOO C.F.",
       "visitante": "AGUA MARINA",
-      "goles_local": 4,
-      "goles_visitante": 1,
       "local_id": "el-salvador-tattoo-c-f",
       "visitante_id": "agua-marina",
+      "goles_local": 4,
+      "goles_visitante": 1,
       "estado": "jugado"
     },
     {
       "local": "LA COMPAÑIA DEL BALON",
       "visitante": "LOS CONRIX",
-      "goles_local": 6,
-      "goles_visitante": 0,
       "local_id": "la-compania-del-balon",
       "visitante_id": "los-conrix",
+      "goles_local": 6,
+      "goles_visitante": 0,
       "estado": "jugado"
     },
     {
       "local": "RAZZBAR F.C.",
       "visitante": "FERRETERIA IDF-BAR KATY",
-      "goles_local": 1,
-      "goles_visitante": 8,
       "local_id": "razzbar-f-c",
       "visitante_id": "ferreteria-idf-bar-katy",
+      "goles_local": 1,
+      "goles_visitante": 8,
       "estado": "jugado"
     },
     {
       "local": "BORDALISMO FC",
       "visitante": "CROKETONES CITY",
-      "goles_local": 3,
-      "goles_visitante": 0,
       "local_id": "bordalismo-fc",
       "visitante_id": "croketones-city",
+      "goles_local": 3,
+      "goles_visitante": 0,
       "estado": "jugado"
     }
   ],
@@ -225,13 +225,5 @@
       ],
       "sancion": 0
     }
-  ],
-  "origen": "pdfs/2026-2027/CLASIFICACION_F11_J02_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "794cae69347fd1e3133dce1870732abcee63181d81f94c7d4e6c63cc1ac4ffa8"
-  }
+  ]
 }

@@ -66,13 +66,5 @@
       "campo": "Patricia Chamorro",
       "pista": "C2"
     }
-  ],
-  "origen": "pdfs/2026-2027/HORARIOS_4DVF7_J05_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "b97163c0371dee375e891290096cd5b69dadb77ada034714af620c1b3cc184fb"
-  }
+  ]
 }

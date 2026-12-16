@@ -7,15 +7,6 @@
   "fecha": "2026-10-03",
   "partidos": [
     {
-      "local": "AMIAIRE FC",
-      "visitante": "CHELOFE",
-      "goles_local": 4,
-      "goles_visitante": 0,
-      "estado": "jugado",
-      "local_id": "amiaire-fc",
-      "visitante_id": "chelofe"
-    },
-    {
       "local": "TARAMBAINAS F7",
       "visitante": "EL PRADO FC",
       "goles_local": 0,
@@ -25,15 +16,6 @@
       "visitante_id": "el-prado-fc"
     },
     {
-      "local": "PAISES PLAJOS",
-      "visitante": "GEERTAFE FC",
-      "goles_local": 7,
-      "goles_visitante": 5,
-      "estado": "jugado",
-      "local_id": "paises-plajos",
-      "visitante_id": "geertafe-fc"
-    },
-    {
       "local": "GERMANS F.C.",
       "visitante": "LA ESPERANZA ESTRELLA COJA CF",
       "goles_local": 2,
@@ -41,6 +23,24 @@
       "estado": "jugado",
       "local_id": "germans-f-c",
       "visitante_id": "la-esperanza-estrella-coja-cf"
+    },
+    {
+      "local": "AMIAIRE FC",
+      "visitante": "CHELOFE",
+      "goles_local": 4,
+      "goles_visitante": 0,
+      "estado": "jugado",
+      "local_id": "amiaire-fc",
+      "visitante_id": "chelofe"
+    },
+    {
+      "local": "PAISES PLAJOS",
+      "visitante": "GEERTAFE FC",
+      "goles_local": 7,
+      "goles_visitante": 5,
+      "estado": "jugado",
+      "local_id": "paises-plajos",
+      "visitante_id": "geertafe-fc"
     },
     {
       "local": "FUSTER FC",
@@ -64,7 +64,6 @@
   "descansa": "BAR LOS GEMELOS",
   "clasificacion": [
     {
-      "pos": 1,
       "equipo": "EL PRADO FC",
       "equipo_id": "el-prado-fc",
       "pts": 3,
@@ -77,10 +76,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 1
     },
     {
-      "pos": 2,
       "equipo": "FUSTER FC",
       "equipo_id": "fuster-fc",
       "pts": 3,
@@ -93,10 +92,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 2
     },
     {
-      "pos": 3,
       "equipo": "AMIAIRE FC",
       "equipo_id": "amiaire-fc",
       "pts": 3,
@@ -109,10 +108,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 3
     },
     {
-      "pos": 4,
       "equipo": "CRISTAL BALAS",
       "equipo_id": "cristal-balas",
       "pts": 3,
@@ -125,10 +124,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 4
     },
     {
-      "pos": 5,
       "equipo": "PAISES PLAJOS",
       "equipo_id": "paises-plajos",
       "pts": 3,
@@ -141,10 +140,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 5
     },
     {
-      "pos": 6,
       "equipo": "GERMANS F.C.",
       "equipo_id": "germans-f-c",
       "pts": 1,
@@ -157,10 +156,10 @@
       "ultimos": [
         "E"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 6
     },
     {
-      "pos": 7,
       "equipo": "LA ESPERANZA ESTRELLA COJA CF",
       "equipo_id": "la-esperanza-estrella-coja-cf",
       "pts": 1,
@@ -173,10 +172,10 @@
       "ultimos": [
         "E"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 7
     },
     {
-      "pos": 8,
       "equipo": "BAR LOS GEMELOS",
       "equipo_id": "bar-los-gemelos",
       "pts": 0,
@@ -187,10 +186,10 @@
       "gf": 0,
       "gc": 0,
       "ultimos": [],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 8
     },
     {
-      "pos": 9,
       "equipo": "GEERTAFE FC",
       "equipo_id": "geertafe-fc",
       "pts": 0,
@@ -203,10 +202,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 9
     },
     {
-      "pos": 10,
       "equipo": "ZORROS DE CHECOSLOVAQUIA",
       "equipo_id": "zorros-de-checoslovaquia",
       "pts": 0,
@@ -219,10 +218,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 10
     },
     {
-      "pos": 11,
       "equipo": "RAYO DE PINTO LEYENDS",
       "equipo_id": "rayo-de-pinto-leyends",
       "pts": 0,
@@ -235,10 +234,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 11
     },
     {
-      "pos": 12,
       "equipo": "CHELOFE",
       "equipo_id": "chelofe",
       "pts": 0,
@@ -251,10 +250,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 12
     },
     {
-      "pos": 13,
       "equipo": "TARAMBAINAS F7",
       "equipo_id": "tarambainas-f7",
       "pts": 0,
@@ -267,16 +266,11 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 13
     }
   ],
   "descansa_id": "bar-los-gemelos",
-  "origen": "pdfs/2026-2027/CLASIFICACION_3DVF7_J01_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "a8e992e924ed8a50226f04fca0bab365113460e1ecbe511c03d9980893c28423"
-  }
+  "origen": "Jornada 1 3ª.pdf (aportado por usuario)",
+  "reconstruida_manualmente": true
 }

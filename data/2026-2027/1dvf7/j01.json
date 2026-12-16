@@ -16,15 +16,6 @@
       "visitante_id": "el-inter-novella-garcia-old-rokers"
     },
     {
-      "local": "WEST HAMMOND",
-      "visitante": "LA OSTRA",
-      "goles_local": 2,
-      "goles_visitante": 2,
-      "estado": "jugado",
-      "local_id": "west-hammond",
-      "visitante_id": "la-ostra"
-    },
-    {
       "local": "TEAM X REST KUNTUR WASI",
       "visitante": "MACHOTES DE ANTONIO",
       "goles_local": 2,
@@ -59,12 +50,20 @@
       "estado": "jugado",
       "local_id": "la-compania-del-balon",
       "visitante_id": "yayo-vayacano-cf"
+    },
+    {
+      "local": "WEST HAMMOND",
+      "visitante": "LA OSTRA",
+      "goles_local": 2,
+      "goles_visitante": 2,
+      "estado": "jugado",
+      "local_id": "west-hammond",
+      "visitante_id": "la-ostra"
     }
   ],
   "descansa": "BORUSSIA DONUTS",
   "clasificacion": [
     {
-      "pos": 1,
       "equipo": "NORTE DE PATO",
       "equipo_id": "norte-de-pato",
       "pts": 3,
@@ -77,10 +76,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 1
     },
     {
-      "pos": 2,
       "equipo": "YAYO VAYACAÑO CF",
       "equipo_id": "yayo-vayacano-cf",
       "pts": 3,
@@ -93,10 +92,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 2
     },
     {
-      "pos": 3,
       "equipo": "EL INTER NOVELLA & GARCIA OLD ROKERS",
       "equipo_id": "el-inter-novella-garcia-old-rokers",
       "pts": 3,
@@ -109,10 +108,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 3
     },
     {
-      "pos": 4,
       "equipo": "MACABBI DE LEVANTAR",
       "equipo_id": "macabbi-de-levantar",
       "pts": 3,
@@ -125,10 +124,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 4
     },
     {
-      "pos": 5,
       "equipo": "TEAM X REST KUNTUR WASI",
       "equipo_id": "team-x-rest-kuntur-wasi",
       "pts": 3,
@@ -141,10 +140,10 @@
       "ultimos": [
         "G"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 5
     },
     {
-      "pos": 6,
       "equipo": "LA OSTRA",
       "equipo_id": "la-ostra",
       "pts": 1,
@@ -157,10 +156,10 @@
       "ultimos": [
         "E"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 6
     },
     {
-      "pos": 7,
       "equipo": "WEST HAMMOND",
       "equipo_id": "west-hammond",
       "pts": 1,
@@ -173,10 +172,10 @@
       "ultimos": [
         "E"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 7
     },
     {
-      "pos": 8,
       "equipo": "BORUSSIA DONUTS",
       "equipo_id": "borussia-donuts",
       "pts": 0,
@@ -187,10 +186,10 @@
       "gf": 0,
       "gc": 0,
       "ultimos": [],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 8
     },
     {
-      "pos": 9,
       "equipo": "UD SARAGOZA",
       "equipo_id": "ud-saragoza",
       "pts": 0,
@@ -203,10 +202,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 9
     },
     {
-      "pos": 10,
       "equipo": "MACHOTES DE ANTONIO",
       "equipo_id": "machotes-de-antonio",
       "pts": 0,
@@ -219,10 +218,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 10
     },
     {
-      "pos": 11,
       "equipo": "ASTON BIRRA",
       "equipo_id": "aston-birra",
       "pts": 0,
@@ -235,10 +234,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 11
     },
     {
-      "pos": 12,
       "equipo": "LA COMPAÑIA DEL BALON",
       "equipo_id": "la-compania-del-balon",
       "pts": 0,
@@ -251,10 +250,10 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 12
     },
     {
-      "pos": 13,
       "equipo": "RAYO VATICANO FC",
       "equipo_id": "rayo-vaticano-fc",
       "pts": 0,
@@ -267,16 +266,11 @@
       "ultimos": [
         "P"
       ],
-      "sancion": 0
+      "sancion": 0,
+      "pos": 13
     }
   ],
   "descansa_id": "borussia-donuts",
-  "origen": "pdfs/2026-2027/CLASIFICACION_1DVF7_J01_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "8fc92408c944ac728c745f04c1966086637c670299374f5d16474dc085a3a17b"
-  }
+  "origen": "Jornada 1 1ª.pdf (aportado por usuario)",
+  "reconstruida_manualmente": true
 }

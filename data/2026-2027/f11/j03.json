@@ -236,12 +236,5 @@
       "sancion": 0
     }
   ],
-  "origen": "pdfs/2026-2027/CLASIFICACION_F11_J03_20261109.pdf",
-  "pdf_import": {
-    "version": [
-      "20261109",
-      1
-    ],
-    "sha256": "c07476af42ea4b5a8cbb44e57e6da26957fd0993960374538505577641afa85f"
-  }
+  "origen": "pdfs/Clasificación_j3_f11.pdf"
 }
