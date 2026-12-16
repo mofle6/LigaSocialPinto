@@ -8,7 +8,7 @@ ROUND = re.compile(r"Jornada\s+(\d+)\s+\((\d{2}-\d{2}-\d{4})\)")
 MATCH = re.compile(r"^(.+?)\s+(\d+)\s*-\s*(\d+)\s+(.+)$")
 PENDING = re.compile(r"^(.+?)\s+-\s+(.+)$")
 SUSPENDED = re.compile(r"^(.+?)\s+(?:S\s*-|-\s*S)\s+(.+)$")
-ROW = re.compile(r"^(\d+)\s+(.+?)\s+\d+,\d{4}\s+(-?\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+((?:[GEP]\s*)+)\s+(\d+)$")
+ROW = re.compile(r"^(\d+)\s+(.+?)\s+\d+,\d{4}\s+(-?\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(?:((?:[GEP]\s*)+)\s+)?(\d+)$")
 
 def parse(path):
     with pdfplumber.open(path) as pdf:
@@ -38,7 +38,7 @@ def parse(path):
             pos, name, pts, pj, pg, pe, pp, gf, gc, form, sanction = m.groups()
             rows.append({"pos": int(pos), "equipo": name, "equipo_id": slug(name), "pts": int(pts),
                          "pj": int(pj), "pg": int(pg), "pe": int(pe), "pp": int(pp), "gf": int(gf),
-                         "gc": int(gc), "ultimos": form.split(), "sancion": int(sanction)})
+                         "gc": int(gc), "ultimos": (form or "").split(), "sancion": int(sanction)})
     if len(matches) != 7 or len(rows) != 14:
         raise ValueError(f"F.SALA incompleto: {len(matches)} partidos y {len(rows)} equipos")
     return {"competicion": "TORNEO APERTURA F.SALA", "division": "fs",

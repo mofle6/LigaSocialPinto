@@ -6,7 +6,7 @@
 <h1>{{ div.nombre }}</h1>
 <p class="muted">Temporada {{ temporada }} · Clasificación tras la jornada {{ last.jornada }} ({{ last.fecha|fecha }})</p>
 {% include '_avisos.html' %}
-{% if upcoming and upcoming.suspendida %}<p class="schedule-hold"><strong>Jornada {{ upcoming.jornada }} de F11 suspendida.</strong> Nueva fecha pendiente de confirmación.</p>{% endif %}
+{% if upcoming and upcoming.suspendida %}<p class="schedule-hold">{% set hold_labels = {'1dvf7': 'Primera F7', '2dvf7': 'Segunda F7', '3dvf7': 'Tercera F7', '4dvf7': 'Cuarta F7', 'f11': 'F11', 'fs': 'Fútbol Sala'} %}<strong>Jornada {{ upcoming.jornada }} de {{ hold_labels.get(last.division, div.nombre) }} suspendida.</strong> Nueva fecha pendiente de confirmación.</p>{% endif %}
 {% if upcoming and not upcoming.suspendida %}
 <section class="upcoming">
 <h2>Próxima jornada · J{{ upcoming.jornada }}</h2>

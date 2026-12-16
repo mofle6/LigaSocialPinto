@@ -1,6 +1,6 @@
 """Apply the shared identity to freshly generated data; no preview snapshots."""
 import copy, hashlib, html, json, os, re, shutil
-from notices import load_notices, active_notices
+from notices import load_notices, active_notices, apply_schedule_hold
 from calendar_order import load_calendar, select_upcoming
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -15,7 +15,7 @@ def crumbs(home,code,label=None,team=False):
     return '<nav class="breadcrumbs" aria-label="Ruta de navegación"><ol>'+''.join('<li>'+s+'</li>' for s in items)+'</ol></nav>'
 
 def integrate(root,out,seasons,index,history_for,upcoming_for,prepare,aliases,display_names):
-    cup_ids={}
+    cup_ids={};notices=load_notices(root)
     for source in sorted((root/'data/copa').glob('*/competicion.json')):
         season=source.parent.name;data=json.loads(source.read_text(encoding='utf-8'))
         for team in data['equipos']:
@@ -25,7 +25,7 @@ def integrate(root,out,seasons,index,history_for,upcoming_for,prepare,aliases,di
                 rounds=division['jornadas'];last=rounds[max(rounds)]
                 row=next((r for r in last['clasificacion'] if r['equipo']==team['nombre']),None)
                 if row:
-                    schedules=[prepare(json.loads(p.read_text(encoding='utf-8')),aliases,display_names) for p in (root/'data'/season/code/'proximas').glob('j*.json')]
+                    schedules=[apply_schedule_hold(prepare(json.loads(p.read_text(encoding='utf-8')),aliases,display_names),notices) for p in (root/'data'/season/code/'proximas').glob('j*.json')]
                     upcoming=select_upcoming(schedules,rounds,load_calendar(root),row['equipo_id'])
                     team['league']={'division':code,'round':last['jornada'],'row':copy.deepcopy(row),'history':history_for(rounds,row['equipo_id']),'next':upcoming_for(upcoming,row['equipo_id'])}
                     cup_ids[(season,code,row['equipo_id'])]=team['id'];found.append(code)

@@ -78,6 +78,10 @@ def check_teams(d, known):
         raise ValueError('Equipos duplicados, ausentes o desconocidos en partidos/descanso')
 
 
+def standing_ids(d, aliases):
+    return {aliases.get(r['equipo'], r['equipo_id']) for r in d['clasificacion']}
+
+
 def check_results(d):
     errors = validate(d)
     if errors:
@@ -221,7 +225,8 @@ def prepare(root, staged):
             refs = sorted(dest.parent.parent.glob('j*.json'))
             if not refs:
                 raise ValueError(f'{key}: falta clasificación para validar equipos')
-            check_teams(read(dest), {r['equipo_id'] for r in read(refs[-1])['clasificacion']})
+            # Schedules store alias-resolved IDs, so resolve the standings the same way.
+            check_teams(read(dest), standing_ids(read(refs[-1]), aliases))
     protect_history(root / 'data', staged, changed, choices)
     return changed, report
 

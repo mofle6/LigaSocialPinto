@@ -8,8 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def check(code, count):
-    directory = ROOT / 'data/2026-2027' / code
-    site = ROOT / 'site/2026-2027' / code
+    # Check the most recent season that has this division.
+    season = max(p.parent.name for p in ROOT.glob(f'data/*/{code}') if p.is_dir())
+    directory = ROOT / 'data' / season / code
+    site = ROOT / 'site' / season / code
     rounds = [json.loads(p.read_text('utf-8')) for p in directory.glob('j*.json')]
     latest = max(rounds, key=lambda d: d['jornada'])
     for d in rounds:
