@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Genera la web estática en site/ a partir de data/."""
 import json, shutil, hashlib
+from datetime import date
 from pathlib import Path
 from notices import load_notices, active_notices, apply_schedule_hold
 from calendar_order import load_calendar, select_upcoming
@@ -106,6 +107,39 @@ def team_history(jornadas, tid):
                          "rival_corto": p["visitante_corto"] if home else p["local_corto"], "estado": p.get("estado", "jugado"), "fecha_aplazada": p.get("fecha_aplazada"), "hora_aplazada": p.get("hora_aplazada")})
     return hist
 
+NAVIDAD_LABELS = {"1dvf7": "Primera F7 · Oro", "2dvf7": "Segunda F7 · Plata", "3dvf7": "Tercera F7 · Bronce",
+                  "4dvf7": "Cuarta F7 · Zinc", "f11": "Primera F11", "fs": "Fútbol Sala"}
+
+def build_navidad(seasons):
+    """Render the Copa Navidad page per season. League pages and data stay untouched."""
+    summary = {}
+    for path in sorted(DATA.glob("copa-navidad/*/finales.json")):
+        cup = load(path, {})
+        temp = cup["temporada"]
+        for f in cup["finales"]:
+            division = seasons[temp][f["division"]]
+            last = division["jornadas"][max(division["jornadas"])]
+            ids = {r["equipo"]: (r["equipo_id"], r.get("equipo_corto", r["equipo"])) for r in last["clasificacion"]}
+            for side in ("local", "visitante"):
+                f[side + "_id"], f[side + "_corto"] = ids[f[side]]
+            f["etiqueta"] = NAVIDAD_LABELS[f["division"]]
+            winner = None
+            if f.get("estado") == "jugado":
+                a, b = f["goles_local"], f["goles_visitante"]
+                if a == b and f.get("penaltis_local") is not None:
+                    a, b = f["penaltis_local"], f["penaltis_visitante"]
+                winner = "local" if a > b else "visitante" if b > a else None
+            f["campeon"] = winner
+        f7 = [f for f in cup["finales"] if f["division"].endswith("dvf7")]
+        others = [f for f in cup["finales"] if not f["division"].endswith("dvf7")]
+        groups = [g for g in (("Fútbol 7", f7), (" y ".join(NAVIDAD_LABELS[f["division"]].replace("Primera F11", "Fútbol 11") for f in others), others)) if g[1]]
+        dates = sorted({f["fecha"] for f in cup["finales"]})
+        days = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
+        single = f"{days[date.fromisoformat(dates[0]).weekday()]} {env.filters['fecha'](dates[0])}" if len(dates) == 1 else None
+        render("copa_navidad.html", OUT / temp / "copa-navidad" / "index.html", temporada=temp, cup=cup, groups=groups, single_date=single)
+        summary[temp] = {"titulo": cup["competicion"], "finales": len(cup["finales"]), "dia": single}
+    return summary
+
 def main():
     aliases = load(DATA / "alias.json", {})
     display_names = load(DATA / "display_names.json", {})
@@ -156,9 +190,10 @@ def main():
                 extra = load(DATA / temp / code / "equipos" / f"{tid}.json", {})
                 render("equipo.html", base / "equipos" / f"{tid}.html", temporada=temp, div=div, nombre=name,
                        row=rows.get(tid), hist=team_history(jornadas, tid), extra=extra, upcoming=upcoming_for_team(select_upcoming(schedules, jornadas, calendar_config, tid), tid))
-    render("index.html", OUT / "index.html", items=index)
+    navidad = build_navidad(seasons)
+    render("index.html", OUT / "index.html", items=index, navidad=navidad)
     from build_unified import integrate
-    integrate(ROOT, OUT, seasons, index, team_history, upcoming_for_team, prepare_schedule, aliases, display_names)
+    integrate(ROOT, OUT, seasons, index, team_history, upcoming_for_team, prepare_schedule, aliases, display_names, navidad=navidad)
     (OUT / ".nojekyll").write_text("")
     print(f"Web generada: {sum(1 for _ in OUT.rglob('*.html'))} páginas")
 

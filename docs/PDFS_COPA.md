@@ -28,3 +28,23 @@ La carpeta `pdfs-copa/2026-2027/resultados/` queda reservada. Nombre previsto: `
 Los documentos de Liga siguen en `pdfs/2026-2027/` con sus nombres actuales `CLASIFICACION_DIVISION_JNN_AAAAMMDD.pdf` y `HORARIOS_DIVISION_JNN_AAAAMMDD.pdf`. No cambies su ubicación.
 
 La ficha de cada equipo permite alternar entre Liga y Copa. La simulación está identificada como ficticia y se guarda solo en el navegador; no publica resultados, no modifica los PDFs y no se suma a las estadísticas oficiales.
+
+# Subir horarios de la Copa Navidad
+
+La Copa Navidad son finales a partido único: una por división, entre los dos primeros. Sus PDFs van en su propia carpeta:
+
+`pdfs-copa/2026-2027/navidad/`
+
+Súbelos con el mismo nombre con el que llegan del ayuntamiento:
+
+| Deporte | Ejemplo de nombre |
+| --- | --- |
+| Fútbol 7 (las 4 finales) | `HORARIOS_F7_FINALCOPANAVIDAD_20261216.pdf` |
+| Fútbol 11 | `HORARIOS_F11_FINALCOPANAVIDAD_20261216.pdf` |
+| Fútbol Sala | `HORARIOS_FSALA_FINALCOPANAVIDAD_20261216.pdf` |
+
+El PDF de Fútbol 7 no indica la división de cada final: la web la deduce buscando a los dos equipos en las clasificaciones de Liga. Se comprueba que el documento sea de la Copa Navidad y de la temporada, que el deporte coincida con el nombre, que haya 4 finales en F7 y 1 en F11 y Sala, y que cada pareja sea de la misma división. Si algo falla, no se publica y la web anterior sigue disponible.
+
+Si cambia un horario, sube el PDF nuevo con su fecha (o `_v02` si es el mismo día); se usa el más reciente. La página está en Inicio › Copa Navidad y no modifica las clasificaciones, resultados ni fichas de Liga.
+
+La importación de resultados de la Copa Navidad todavía no está habilitada: se adaptará al formato del primer PDF de resultados.

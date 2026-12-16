@@ -14,7 +14,7 @@ def crumbs(home,code,label=None,team=False):
     else:items.append(f'<span aria-current="page">{LABELS[code]}</span>')
     return '<nav class="breadcrumbs" aria-label="Ruta de navegación"><ol>'+''.join('<li>'+s+'</li>' for s in items)+'</ol></nav>'
 
-def integrate(root,out,seasons,index,history_for,upcoming_for,prepare,aliases,display_names):
+def integrate(root,out,seasons,index,history_for,upcoming_for,prepare,aliases,display_names,navidad=None):
     cup_ids={};notices=load_notices(root)
     for source in sorted((root/'data/copa').glob('*/competicion.json')):
         season=source.parent.name;data=json.loads(source.read_text(encoding='utf-8'))
@@ -52,7 +52,7 @@ def integrate(root,out,seasons,index,history_for,upcoming_for,prepare,aliases,di
     env=Environment(loader=FileSystemLoader(root/'templates'),autoescape=select_autoescape(['html']))
     env.globals['identity_version']=hashlib.sha256((root/'assets/identidad.css').read_bytes()).hexdigest()[:12]
     env.filters['fecha']=lambda iso:'/'.join(reversed(iso.split('-'))) if iso else ''
-    (out/'index.html').write_text(env.get_template('index.html').render(items=index,cup_seasons={k[0] for k in cup_ids},root='./',avisos=active_notices(load_notices(root))),encoding='utf-8')
+    (out/'index.html').write_text(env.get_template('index.html').render(items=index,cup_seasons={k[0] for k in cup_ids},navidad=navidad or {},root='./',avisos=active_notices(load_notices(root))),encoding='utf-8')
     # Keep official data and its readers in sync for returning visitors.
     for page in out.rglob('*.html'):
         text=page.read_text(encoding='utf-8')

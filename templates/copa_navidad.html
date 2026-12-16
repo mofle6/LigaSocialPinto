@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ cup.competicion }} · {{ temporada }}{% endblock %}
+{% macro team(f, side) %}{% set won = f.campeon == side %}<div class="navidad-team{% if won %} win{% endif %}"><a href="../{{ f.division }}/equipos/{{ f[side ~ '_id'] }}.html"><span class="name-full">{{ f[side] }}</span><span class="name-short">{{ f[side ~ '_corto'] }}</span>{% if won %} <span class="navidad-champion">Campeón</span>{% endif %}</a><span class="navidad-score">{% if f.estado == 'jugado' %}{{ f['goles_' ~ side] }}{% else %}–{% endif %}</span></div>{% endmacro %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}index.html">Inicio</a></li><li><span aria-current="page">{{ cup.competicion }}</span></li></ol></nav>
+<h1>{{ cup.competicion }}</h1>
+<p class="muted">{{ cup.finales|length }} finales a partido único{% if single_date %} · {{ single_date }}{% endif %} · Temporada {{ temporada }} · Horarios sujetos a cambios</p>
+{% for title, finals in groups %}
+<section class="navidad-group" aria-label="{{ title }}">
+<div class="section-heading"><h2>{{ title }}</h2><span>{{ finals|length }} final{{ 'es' if finals|length != 1 else '' }}</span></div>
+<div class="navidad-grid">
+{% for f in finals %}
+<article class="navidad-final">
+<header><strong>{{ f.etiqueta }}</strong><span>{% if f.estado == 'jugado' %}Finalizada · {{ f.fecha|fecha }}{% elif f.estado == 'aplazado' %}Aplazada{% else %}{% if not single_date %}{{ f.fecha|fecha }} · {% endif %}{{ f.hora }}{% endif %}</span></header>
+{{ team(f, 'local') }}
+{{ team(f, 'visitante') }}
+<footer>{% if f.estado == 'jugado' and f.get('penaltis_local') is not none %}Penaltis {{ f.penaltis_local }}–{{ f.penaltis_visitante }} · {% endif %}{{ f.campo }}</footer>
+</article>
+{% endfor %}
+</div>
+</section>
+{% endfor %}
+{% endblock %}
