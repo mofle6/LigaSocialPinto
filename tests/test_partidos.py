@@ -64,8 +64,8 @@ class MatchPageTests(unittest.TestCase):
     def test_legend_lists_only_seen_states(self):
         macros = env.get_template('_macros.html').module
         html = str(macros.leyenda([{'ultimos': ['G', 'D']}]))
-        self.assertIn('descansa', html)
-        self.assertNotIn('suspendido', html)
+        self.assertIn('Descansa', html)
+        self.assertNotIn('Suspendido', html)
         self.assertNotIn('zone-promotion', html)
 
 

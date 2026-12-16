@@ -16,7 +16,7 @@
 {% endmacro %}
 
 {% macro leyenda(rows) %}{% set ns = namespace(seen='') %}{% for r in rows %}{% for c in r.ultimos or [] %}{% set ns.seen = ns.seen ~ c %}{% endfor %}{% endfor %}{% set seen = ns.seen %}
-<p class="table-legend" aria-label="Leyenda de la clasificación"><span><i class="legend-zone up" aria-hidden="true"></i>Ascenso</span><span><i class="legend-zone down" aria-hidden="true"></i>Descenso</span><span class="legend-form">{% for c, label in [('G', 'ganado'), ('E', 'empate'), ('P', 'perdido'), ('D', 'descansa'), ('A', 'aplazado'), ('S', 'suspendido'), ('?', 'pendiente')] if c in seen or c in 'GEP' %}<span><b class="mini {{ 'pending' if c == '?' else c }}">{{ c }}</b>{{ label }}</span>{% endfor %}</span></p>
+<p class="table-legend" aria-label="Leyenda de la clasificación"><span><i class="legend-zone up" aria-hidden="true"></i>Ascenso</span><span><i class="legend-zone down" aria-hidden="true"></i>Descenso</span><span class="legend-form">{% for c, label in [('G', 'Ganado'), ('E', 'Empate'), ('P', 'Perdido'), ('D', 'Descansa'), ('A', 'Aplazado'), ('S', 'Suspendido'), ('?', 'Pendiente')] if c in seen or c in 'GEP' %}<span><b class="mini {{ 'pending' if c == '?' else c }}">{{ c }}</b>{{ label }}</span>{% endfor %}</span></p>
 {% endmacro %}
 
 {% macro evolucion(series, total, labels=none) %}{% set n = namespace(max=1, min=999) %}{% for s in series %}{% for p in s %}{% if p.n > n.max %}{% set n.max = p.n %}{% endif %}{% if p.n < n.min %}{% set n.min = p.n %}{% endif %}{% endfor %}{% endfor %}{% set span = (n.max - n.min) or 1 %}{% set total = total if total > 1 else 2 %}
