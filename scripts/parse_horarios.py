@@ -72,11 +72,15 @@ def parse_fs(lines):
             continue
         local, raw_date, visitante = m.groups()
         field = lines[i + 2].split("Campo:", 1)[1].strip()
-        if "PABELLON PATRICIA CHAMORRO" not in field:
+        if re.fullmatch(r"Campo\s+pendiente\s+de\s+asignar", field, re.I):
+            campo = "Campo pendiente de asignar"
+        elif "PABELLON PATRICIA CHAMORRO" in field:
+            campo = "Pabellón Patricia Chamorro"
+        else:
             raise ValueError("Campo de F.SALA desconocido: " + field)
         games.append({"local": local, "local_id": slug(local), "visitante": visitante,
                       "visitante_id": slug(visitante), "fecha": "-".join(reversed(raw_date.split("-"))),
-                      "hora": lines[i + 1], "campo": "Pabellón Patricia Chamorro", "pista": ""})
+                      "hora": lines[i + 1], "campo": campo, "pista": ""})
     if len(games) != 7:
         raise ValueError(f"Se esperaban 7 partidos F.SALA, encontrados {len(games)}")
     return {"temporada": header[1], "division": "fs", "jornada": int(jornada[1]),
