@@ -21,3 +21,12 @@ class F7ScheduleLayout(unittest.TestCase):
         schedule = parse(ROOT / 'pdfs/2026-2027/HORARIOS_3DVF7_J08_20261213.pdf')
         self.assertEqual(schedule['descansa'], 'LA ESPERANZA ESTRELLA COJA CF')
         self.assertEqual(schedule['descansa_id'], 'la-esperanza-estrella-coja-cf')
+
+
+class FSScheduleLayout(unittest.TestCase):
+    def test_pending_field(self):
+        schedule = parse(ROOT / 'pdfs/2026-2027/HORARIOS_FS_J11_20261218.pdf')
+        self.assertEqual(len(schedule['partidos']), 7)
+        game, = [p for p in schedule['partidos'] if p['campo'] == 'Campo pendiente de asignar']
+        self.assertEqual((game['local'], game['visitante'], game['fecha'], game['hora']),
+                         ('FERRETERIA TEIDE CARPINTERIA', 'CASA PALMI FC', '2027-01-12', '20:30'))
