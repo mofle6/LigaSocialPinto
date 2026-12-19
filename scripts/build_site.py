@@ -115,7 +115,7 @@ NAVIDAD_LABELS = {"1dvf7": "Primera F7 · Oro", "2dvf7": "Segunda F7 · Plata", 
 
 def build_navidad(seasons):
     """Render the Copa Navidad page per season. League pages and data stay untouched."""
-    summary = {}
+    summary, titles = {}, {}
     for path in sorted(DATA.glob("copa-navidad/*/finales.json")):
         cup = load(path, {})
         temp = cup["temporada"]
@@ -131,8 +131,11 @@ def build_navidad(seasons):
                 a, b = f["goles_local"], f["goles_visitante"]
                 if a == b and f.get("penaltis_local") is not None:
                     a, b = f["penaltis_local"], f["penaltis_visitante"]
-                winner = "local" if a > b else "visitante" if b > a else None
+                winner = "local" if a > b else "visitante" if b > a else f.get("ganador")
             f["campeon"] = winner
+            if winner:
+                titles.setdefault((temp, f["division"], f[winner + "_id"]), []).append(
+                    {"titulo": cup["competicion"], "url": f"../../copa-navidad/partidos/{f['division']}.html"})
             f["pagina"] = f"partidos/{f['division']}.html"
             rows = {r["equipo_id"]: r for r in last["clasificacion"]}
             sides = [team_side(f[k + "_id"], f[k], f[k + "_corto"], f"../../{f['division']}/equipos/{f[k + '_id']}.html") for k in ("local", "visitante")]
@@ -152,7 +155,7 @@ def build_navidad(seasons):
         # Lead the home page from publication until a week after the last final.
         featured = date.today() <= date.fromisoformat(dates[-1]) + timedelta(days=7)
         summary[temp] = {"titulo": cup["competicion"], "finales": len(cup["finales"]), "dia": single, "destacada": featured}
-    return summary
+    return summary, titles
 
 def write_manifest():
     """Lets visitors add the site to their phone's home screen. No service worker: data always comes fresh."""
@@ -214,6 +217,8 @@ def main():
     if assets.exists():
         shutil.copytree(assets, OUT / "assets", ignore=shutil.ignore_patterns(".gitkeep", "copa-f7"))
 
+    # Before the team pages, so each champion's page can show its trophy badge.
+    navidad, titles = build_navidad(seasons)
     index = []
     for temp in sorted(seasons, reverse=True):
         for code in sorted(seasons[temp]):
@@ -246,7 +251,8 @@ def main():
                 render("equipo.html", base / "equipos" / f"{tid}.html", temporada=temp, div=div, nombre=name,
                        row=rows.get(tid), hist=team_history(jornadas, tid), extra=extra,
                        upcoming=upcoming_for_team(select_upcoming(schedules, jornadas, calendar_config, tid), tid),
-                       serie=position_series(jornadas, tid), equipos=len(last["clasificacion"]))
+                       serie=position_series(jornadas, tid), equipos=len(last["clasificacion"]),
+                       titulos=titles.get((temp, code, tid), []))
             # One page per match: results from each round's PDF, kick-off details from the timetables.
             by_round = {s["jornada"]: s for s in schedules}
             pages = {}
@@ -263,7 +269,6 @@ def main():
                     timed = {**timed, "fecha": by_round.get(n, {}).get("fecha")}
                 render("partido.html", base / path, temporada=temp, div=div, liga=True,
                        m=league_page(n, result, timed, jornadas, last, div["nombre"]))
-    navidad = build_navidad(seasons)
     build_copa_f7_pages(seasons, display_names)
     render("index.html", OUT / "index.html", items=index, navidad=navidad)
     from build_unified import integrate
