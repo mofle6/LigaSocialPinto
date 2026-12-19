@@ -12,6 +12,7 @@
       <div class="team-identity-copy">
         <h1>{{ nombre }}</h1>
         <p class="team-division">⚽ {{ div.nombre }}</p>
+        {% for t in titulos|default([]) %}<a class="team-trophy" href="{{ t.url }}" title="Ver la final">🏆 Campeón {{ t.titulo }}</a>{% endfor %}
         {% if row %}
         <div class="team-form" aria-label="Últimas cinco jornadas">
           {% if row.ultimos %}{{ chips(row.ultimos) }}{% else %}<span class="muted">Sin resultados disputados</span>{% endif %}

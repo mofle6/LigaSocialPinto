@@ -4,7 +4,7 @@
 {% block content %}
 <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{ root }}index.html">Inicio</a></li><li><span aria-current="page">{{ cup.competicion }}</span></li></ol></nav>
 <h1>{{ cup.competicion }}</h1>
-<p class="muted">{{ cup.finales|length }} finales a partido único{% if single_date %} · {{ single_date }}{% endif %} · Temporada {{ temporada }} · Horarios sujetos a cambios</p>
+<p class="muted">{{ cup.finales|length }} finales a partido único{% if single_date %} · {{ single_date }}{% endif %} · Temporada {{ temporada }}{% if cup.finales|rejectattr("estado", "equalto", "jugado")|list %} · Horarios sujetos a cambios{% endif %}</p>
 {% for title, finals in groups %}
 <section class="navidad-group" aria-label="{{ title }}">
 <div class="section-heading"><h2>{{ title }}</h2><span>{{ finals|length }} final{{ 'es' if finals|length != 1 else '' }}</span></div>

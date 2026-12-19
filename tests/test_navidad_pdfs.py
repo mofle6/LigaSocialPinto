@@ -23,7 +23,39 @@ class CopaNavidadTests(unittest.TestCase):
         self.assertEqual((first['fecha'], first['hora'], first['campo']), ('2026-12-19', '19:00', 'Campo Patricia Chamorro F7 · C1'))
         self.assertEqual(finals['3dvf7']['local'], 'PAISES PLAJOS')
         self.assertEqual(finals['fs']['campo'], 'Pabellón Patricia Chamorro')
-        self.assertTrue(all(f['estado'] == 'programado' and f['goles_local'] is None for f in result['finales']))
+        self.assertTrue(all(f['estado'] == 'jugado' for f in result['finales']))
+
+    def test_real_results_with_penalties(self):
+        finals = {f['division']: f for f in build(FOLDER, SEASON, ROOT / 'data')['finales']}
+        score = lambda f: (f['goles_local'], f['goles_visitante'], f['ganador'])
+        self.assertEqual(score(finals['1dvf7']), (0, 1, 'visitante'))
+        self.assertEqual(score(finals['2dvf7']), (8, 3, 'local'))
+        self.assertEqual(score(finals['3dvf7']), (1, 7, 'visitante'))
+        self.assertEqual(score(finals['4dvf7']), (5, 1, 'local'))
+        self.assertEqual(finals['4dvf7']['local'], 'ADYCTOS FC')
+        self.assertEqual(score(finals['fs']), (4, 2, 'local'))
+        f11 = finals['f11']
+        self.assertEqual(score(f11) + (f11['penaltis_local'], f11['penaltis_visitante']), (2, 2, 'visitante', 3, 4))
+        self.assertEqual(f11['visitante'], 'EL SALVADOR TATTOO C.F.')
+
+    def test_schedule_only_stays_pending(self):
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td)
+            for f in FOLDER.glob('HORARIOS_*.pdf'):
+                shutil.copy(f, folder)
+            result = build(folder, SEASON, ROOT / 'data')
+            self.assertTrue(all(f['estado'] == 'programado' and f['goles_local'] is None for f in result['finales']))
+
+    def test_penalties_must_match_qualified_team(self):
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td)
+            shutil.copy(FOLDER / 'RESULTADOS_F11_FINALCOPANAVIDAD_20261219.pdf', folder)
+            (folder / 'penaltis.json').write_text('{"f11": {"local": 4, "visitante": 3}}', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'no coincide con el clasificado'):
+                build(folder, SEASON, ROOT / 'data')
+            (folder / 'penaltis.json').write_text('{"fs": {"local": 4, "visitante": 3}}', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'no acabó en empate'):
+                build(folder, SEASON, ROOT / 'data')
 
     def test_bad_name_and_wrong_sport_fail_closed(self):
         with tempfile.TemporaryDirectory() as td:
