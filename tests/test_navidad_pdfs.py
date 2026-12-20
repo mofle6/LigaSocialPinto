@@ -35,7 +35,7 @@ class CopaNavidadTests(unittest.TestCase):
         self.assertEqual(finals['4dvf7']['local'], 'ADYCTOS FC')
         self.assertEqual(score(finals['fs']), (4, 2, 'local'))
         f11 = finals['f11']
-        self.assertEqual(score(f11) + (f11['penaltis_local'], f11['penaltis_visitante']), (2, 2, 'visitante', 3, 4))
+        self.assertEqual(score(f11) + (f11['penaltis_local'], f11['penaltis_visitante']), (2, 2, 'visitante', 4, 5))
         self.assertEqual(f11['visitante'], 'EL SALVADOR TATTOO C.F.')
 
     def test_schedule_only_stays_pending(self):
@@ -50,7 +50,7 @@ class CopaNavidadTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             folder = Path(td)
             shutil.copy(FOLDER / 'RESULTADOS_F11_FINALCOPANAVIDAD_20261219.pdf', folder)
-            (folder / 'penaltis.json').write_text('{"f11": {"local": 4, "visitante": 3}}', encoding='utf-8')
+            (folder / 'penaltis.json').write_text('{"f11": {"local": 5, "visitante": 4}}', encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'no coincide con el clasificado'):
                 build(folder, SEASON, ROOT / 'data')
             (folder / 'penaltis.json').write_text('{"fs": {"local": 4, "visitante": 3}}', encoding='utf-8')
